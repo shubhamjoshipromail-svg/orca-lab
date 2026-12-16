@@ -1,0 +1,8 @@
+# Development analysis · WhaleSonic 2023–24
+Sample 25 minutes each at offsets 120 seconds in deployments 58,60,65,84 and 1200 seconds in 17. Field notes report orca activity and other species. Prior development includes overlapping samples. No independent animal labels. No 2025–26 inputs.
+
+Use four synchronized drifting buoys. One second disjoint frames, all six delay pairs, resolve one dominant source or abstain. Reject similarly strong distinct delay solutions (ratio ≥0.7), timing RMS above 2.5 ms, fewer than ten consistent tonal frames, sensitivity above 10 degrees, ranges outside 75–3000 m. Compare with rotating channels by 0/19/47/73 seconds including matched species contexts. Abandon positive interpretation if control event rate exceeds 5% of aligned. Keep all flag counts.
+
+For retained windows estimate a target waveform by fractional delay alignment and a coherence and tonal mask. Check humpback model on all four channels in surrounding context. Flag if any score ≥0.1. Positive orca resemblance is a separate cross-ocean acoustic heuristic. Never assign a species by veto alone.
+
+Short source sequences require three detections with no ambiguous match, <=10 s between, <=35 m plus 8 m/s and overlapping localization uncertainty. Group neighboring seconds of the same source. Count returns only to established sources and compare short gaps 1–5 s against within-minute timing controls. Do not treat withheld time windows, retrospective quality checks or a nearby source as caller truth. A switch is not a reply. Require five dates with ten returns each before any predictive claim.

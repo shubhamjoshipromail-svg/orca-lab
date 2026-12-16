@@ -1,0 +1,9 @@
+example,seconds,median,max,fraction_at_least_0.5
+down sweeps,120,0.7969,1.0000,0.6695
+all together at night,120,0.9480,0.9995,0.9153
+humpback song,180,0.9978,1.0000,0.9438
+feeding time,120,0.0798,0.9635,0.1102
+humpback freestyle,120,0.1206,0.9582,0.1695
+click clock,120,0.0040,0.9669,0.0339
+deep basin at night,180,0.8663,0.9995,0.7809
+humpback and orcas,120,0.0541,0.9893,0.1017

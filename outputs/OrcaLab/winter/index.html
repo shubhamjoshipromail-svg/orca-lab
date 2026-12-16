@@ -1,0 +1,41 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Orca Lab · Seven hydrophones</title>
+<style>
+*{box-sizing:border-box}body{background:#071c27;color:#f1f7f4;font:16px/1.55 system-ui;margin:auto;max-width:1050px;padding:4vw}a,small,b{color:#8ee7d0}strong{color:#ffc581}h1{font-size:clamp(36px,5.4vw,66px);letter-spacing:-.055em;line-height:1.05;margin-bottom:12px}h2{letter-spacing:-.03em}p{max-width:800px;color:#c2d7dd}section{padding:20px;background:#102d3b;border-radius:15px;margin:20px 0}select,button{cursor:pointer;padding:9px;border-radius:8px;background:#173b4c;color:white;border:1px solid #456472;font:inherit;max-width:100%}audio,select{width:100%;margin-bottom:14px}#bins{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}button{padding:15px 0}button.hit{background:#87e3cf;color:#073239}button.fail{background:#87512c}button.focus{outline:2px solid white}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #335364;padding:10px;text-align:left}footer a{margin-right:14px}footer{margin:28px 0}@media(max-width:600px){td,th{font-size:13px;padding:5px}section{padding:12px}button{font-size:13px}}
+</style>
+<a href="../index.html">← Orca Lab</a>　<small>WHALESONIC　 /　 2023–24 DEVELOPMENT DATA</small>
+<h1>Can we locate a caller?</h1><a href="../bearings/index.html">36 days in Norway ↗</a> &nbsp; 
+<p>Five hydrophones estimate a sound’s location. Two more check whether it arrived when predicted. A GPS-tracked underwater speaker gives us a known position. <strong>No animal identities have been verified.</strong> The separate 2025–26 AirWhale season remains untested.</p>
+<section><h2>Listen to the location check</h2>
+<select id="pick" aria-label="Choose excerpt"></select>
+<audio controls preload="metadata"></audio><div id="bins"></div>
+<p id="details"></p><small>Select a start time to play six seconds. Green passed both extra receivers, orange failed, dark blue produced no estimate. Windows overlap by three seconds. Receiver C playback is normalized. Start at low volume.</small></section>
+<p>Without the reference waveform, 3 of 27 calibration windows passed, spanning two transmissions. The extra receivers rejected a 499 m error and also rejected a 2.8 m error. None of the 27 natural windows yielded a location. These samples cannot tell us who replied.</p>
+<h2>How much does sound speed matter?</h2>
+<p>Using the calibration waveform gives us a stronger signal. Here we estimate the source without assuming an exact emission time. The last column shows how far the estimate moves when sound speed changes from 1,460 to 1,480 m/s.</p>
+<table><thead><tr><th>Transmission UTC</th><th>GPS error</th><th>Position shift</th></tr></thead><tbody id="gps"></tbody></table>
+<h2>What if two animals are close?</h2>
+<p>Simulated positions only. Each row has 250 trials. The stricter rule declines assignments that change with assumed sound speed or have little distance advantage. The counts show mistakes among accepted assignments.</p>
+<table><thead><tr><th>Range</th><th>Spacing</th><th>Two checks</th><th>Stricter rule</th></tr></thead><tbody id="sim"></tbody></table>
+<footer><a href="methods.md">Methods</a><a href="blind.md">Blind protocol</a><a href="control.csv">Calibration windows</a><a href="natural.csv">Natural windows</a><a href="code.zip">Code & data</a></footer>
+<script src="data.js"></script><script>
+const $=s=>document.querySelector(s),p=$('#pick'),audio=$('audio'),d=recordings
+function fmt(c){const dt=new Date(c.name.slice(0,10)+'T'+c.name.slice(12).replaceAll('-',':')+'Z');dt.setUTCSeconds(dt.getUTCSeconds()+c.start);return dt.toISOString().slice(0,19).replace('T',' ')+' UTC'}
+p.innerHTML=d.clips.map(c=>'<option>'+fmt(c)+' · '+(c.known?'Calibration':'Natural sound')+'</option>').join('')
+let end=null
+audio.ontimeupdate=()=>{if(end!==null&&audio.currentTime>=end){audio.pause();end=null}}
+function show(){
+ const c=d.clips[p.selectedIndex],rows=(c.known?d.control:d.natural).filter(r=>r.file===c.name)
+ audio.src=c.name+'.wav';end=null
+ $('#bins').innerHTML=rows.map(r=>'<button class="'+(+r.fit?(r.A3>=2&&r.B3>=2?'hit':'fail'):'')+'">'+r.second+'s</button>').join('')
+ function choose(i,play){
+ const r=rows[i];$('#details').textContent=+r.fit?'Fitting pairs '+r.fit+'/10 · A3 '+r.A3+'/5 · B3 '+r.B3+'/5'+(r.error_m?' · GPS error '+Number(r.error_m).toFixed(1)+' m':''):'Too few consistent arrival times to locate a source.'
+ document.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('focus',i===j))
+ if(play){audio.currentTime=+r.second;end=+r.second+6;audio.play()}
+ }
+ document.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>choose(j,true))
+ choose(Math.max(0,rows.findIndex(r=>r.A3>=2&&r.B3>=2)),false)
+}
+p.selectedIndex=1;p.onchange=show;show()
+$('#gps').innerHTML=d.profile.map(r=>'<tr><td>'+r.utc.slice(0,10)+' '+r.utc.slice(12).replaceAll('-',':')+'</td><td>'+Number(r.error_m).toFixed(1)+' m</td><td>'+Number(r.speed_span_m).toFixed(1)+' m</td></tr>').join('')
+$('#sim').innerHTML=d.sim.map(r=>'<tr><td>'+r.radius_m+' m</td><td>'+r.separation_m+' m</td><td>'+r.wrong+' / '+r.accepted+'</td><td>'+r.robust_wrong+' / '+r.robust_accepted+'</td></tr>').join('')
+</script></html>

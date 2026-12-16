@@ -1,0 +1,34 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Orca Lab · Repeated calls</title>
+<style>
+*{box-sizing:border-box}body{background:#061b25;color:#f4f6ef;font:16px/1.6 system-ui;margin:auto;max-width:1100px;padding:4vw}small,a{color:#86e0ce}h1{letter-spacing:-.045em;font-size:clamp(38px,6vw,68px);line-height:1.03}h2,h3{letter-spacing:-.02em}p{color:#bbd2da;max-width:780px}button,select{max-width:100%;background:#163646;color:white;border:1px solid #37586b;border-radius:7px;padding:9px;font:inherit;margin:2px;cursor:pointer}button:hover,button:focus,.selected{outline:2px solid #85e6d6}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}article{background:#0f2c38;border-radius:10px;padding:14px}img{width:100%;height:150px;display:block;margin:10px 0}audio{width:100%;height:38px}section{margin:2em 0;border-top:1px solid #315464;padding-top:1em}#grid{display:grid;width:min(100%,540px);gap:3px}#grid button{font-size:12px;padding:0;margin:0;height:36px;border:0;border-radius:3px}#compare{color:#96e9d7}b{color:#eef9fa}td,th{text-align:left;border-bottom:1px solid #325366;padding:8px}table{width:100%;border-collapse:collapse}
+</style><a href="../index.html">← Orca Lab</a>　<small>79 RUNS　 /　 307 CALLS　 /　 23 RECORDING DATES</small>
+<h1>Do repeats follow<br>a pattern?</h1>
+<p>When three calls share a catalog label, do the neighboring calls sound more alike, or do the first and third form a pair? Across 149 triples, neither pattern held consistently. Explore the local differences below.</p>
+<select id="pick" aria-label="Select sequence"></select> <button id="back">Previous</button> <button id="next">Next</button>
+<h2 id="heading"></h2>
+<p>Each spectrogram spans the entire call, from 0 to 7.6 kHz. Widths are normalized. Audio has been high-pass filtered and level matched. Gaps are listed separately.</p><div id="cards"></div>
+<section><h2>How similar is the changing sound?</h2><div id="grid"></div><p id="compare"></p>
+<p>Select a cell to compare two calls. Each row and column represents one call in recording order. Brighter green means more similar movement across frequencies. The diagonal compares each call to itself.</p></section>
+<section><h2>What transferred across recording sites?</h2>
+<table><tr><th>Test</th><th>Outcome</th></tr>
+<tr><td>Tell S01 from S04</td><td>73–90% balanced accuracy</td></tr>
+<tr><td>Pick the first call from the two endpoints</td><td>40 of 79 runs correct</td></tr>
+<tr><td>Neighbor similarity minus first-to-third similarity</td><td>−0.0033 across dates</td></tr>
+<tr><td>Longer pause before switching type</td><td>60% of matched comparisons, weighted by date</td></tr></table>
+<p>The pause result varied across sites and was inconclusive. We cannot identify individual callers in these recordings. Runs can begin and end at annotation boundaries.</p>
+<a href="methods.md">Methods</a> · <a href="triples.csv">Triples</a> · <a href="endpoints.csv">Endpoints</a> · <a href="timing.csv">All transitions</a> · <a href="code.zip">Code</a>
+</section>
+<script src="runs.js"></script><script>
+const $=id=>document.getElementById(id),names={EP:'East Point',BP:'Boundary Pass',RB:'Roberts Bank',LK:'Lime Kiln'}
+runs.forEach((r,i)=>$('pick').add(new Option((i+1)+' · '+names[r.site]+' · '+r.day+' · '+r.k+' × '+r.calls.length,i)))
+function view(n){
+ document.querySelectorAll('audio').forEach(a=>a.pause())
+ n=(n+runs.length)%runs.length;$('pick').selectedIndex=n
+ let r=runs[n];$('heading').textContent=names[r.site]+'　/　'+r.k+'　/　'+r.day.slice(0,4)+'-'+r.day.slice(4,6)+'-'+r.day.slice(6)
+ $('cards').innerHTML=r.calls.map(([f,t,d,g],i)=>'<article><b>'+(i+1)+' · '+d.toFixed(2)+' s</b>　<small>'+(i?'after '+g.toFixed(2)+' s':'first in run')+'</small><img alt="Spectrogram of call '+(i+1)+'" src="'+f+'.png"><audio controls preload="none" src="'+f+'.wav"></audio></article>').join('')
+ let grid=$('grid');grid.replaceChildren();grid.style.gridTemplateColumns='repeat('+r.calls.length+',1fr)'
+ r.m.forEach((row,i)=>row.forEach((x,j)=>{let b=document.createElement('button');b.style.background='hsl(169 57% '+(18+55*Math.max(0,x))+'%)';if(x>.42)b.style.color='#061b25';b.textContent=x.toFixed(2);b.title='Call '+(i+1)+' and '+(j+1);b.onclick=()=>{$('compare').textContent=b.title+'　·　Similarity '+x.toFixed(3);document.querySelectorAll('article').forEach((a,k)=>a.classList.toggle('selected',k===i||k===j))};grid.append(b)}))
+ grid.children[1].click()
+}
+$('pick').onchange=()=>view(+$('pick').value);$('next').onclick=()=>view($('pick').selectedIndex+1);$('back').onclick=()=>view($('pick').selectedIndex-1);document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()}),true);view(0)
+</script></html>

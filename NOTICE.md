@@ -1,0 +1,11 @@
+# Credits and reuse
+
+Original project software is available under [GPL version 3](LICENSE). The ORCA model source under `outputs/OrcaLab/discovery/code/models` retains its authors' notices and [license](outputs/OrcaLab/discovery/code/models/LICENSE). Original research writing, figures and tables are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party material remains under its own terms.
+
+* [Palmer et al. (2025)](https://www.nature.com/articles/s41597-025-05281-5), [NOAA DCLDE killer whale archive](https://www.dclde.org/challenges-and-data-sets) and [annotation tables](https://github.com/JPalmerK/DCLDE_Dataset). Credit Orcasound, SMRU, SIMRES, VFPA and JASCO for the contributing collections. CC BY 4.0. See [source manifest](outputs/OrcaLab/sources.csv).
+* [Rychen et al. (2026), WhaleSonic, ETH Zürich](https://doi.org/10.3929/ethz-b-000722140), CC BY 4.0. [Norway recording notes](work/social/recordings.json) and [methods](outputs/OrcaLab/social/report.md).
+* Tennessen et al. (2024), NOAA Fisheries Northwest Fisheries Science Center and Fisheries and Oceans Canada, CC BY 4.0. [Movement and foraging](https://zenodo.org/records/13308835) and [tag audio](https://zenodo.org/records/13333019). See [tag data provenance](outputs/OrcaLab/forecast/Report.md).
+* [Orcasound on AWS](https://registry.opendata.aws/orcasound/) and the [SFU call library](https://orca.research.sfu.ca/call-library/home.html) supplied additional training or comparison data. Obtain the source files directly from the respective providers.
+* This project uses Google Perch, AVES2, ORCA features and the [Google humpback model](https://www.kaggle.com/models/google/humpback-whale/tensorFlow2/humpback-whale/1). Third-party pretrained weights are not part of this distribution.
+
+The research bundles include edited excerpts, resampling, channel selection, level changes, spatial filtering, time shifts, spectrograms, features, predictions and derived tables. Credit the original sources and indicate modifications when redistributing. The public ETH share identifier in the acquisition scripts is the [published archive link](https://libdrive.ethz.ch/index.php/s/teraP2NGnZWWSAi). No personal login is needed.

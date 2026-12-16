@@ -1,0 +1,54 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><base href="../../outputs/OrcaLab/fjord/"><title>Orca Lab · Norway source tracks</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui;background:#061923;color:#eef6f6;margin:auto;padding:4vw;max-width:1180px}h1{font-size:clamp(36px,5vw,68px);line-height:1.04;letter-spacing:-.055em;margin:30px 0 6px}h2{letter-spacing:-.035em}a,small,b{color:#7fe4d0}p{max-width:805px;color:#bad2db}button,select{font:inherit;border:1px solid #435d68;border-radius:8px;background:#12313e;color:white;padding:8px;cursor:pointer;max-width:100%}button:hover,select:focus{border-color:#8fe3d1}section{background:#0d2936;border:1px solid #204251;border-radius:15px;padding:20px;margin:18px 0}svg,audio{width:100%;display:block}audio{margin-top:15px;height:40px}svg{background:#061923}circle{cursor:pointer}circle:hover{stroke:white;stroke-width:3px}strong{color:#ffbe89}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:left}td,th{padding:8px;border-bottom:1px solid #294651}footer a{margin-right:14px}#examples{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}#examples button{font-size:14px}button.active{background:#7fe4d0;color:#042130}#roll{overflow:auto}@media(max-width:600px){section{padding:10px}table{font-size:13px}td,th{padding:4px}svg{min-width:600px}}
+</style>
+<a href="../index.html">← Orca Lab</a>　<small>WHALESONIC　 /　 NORTHERN NORWAY</small>
+<h1>Which sound comes next?</h1><p id="lead"></p>
+<p><strong>Source numbers are local estimates.</strong> A group, boat or echo can create a track. The same animal can also split into several tracks. Neither caller identity nor intent is established. All listening copies include ambient noise and other species.</p>
+<select id="pick" aria-label="Recording"></select>
+<section><b id="title"></b><p id="counts"></p><div id="roll"><svg viewBox="0 0 960 270" aria-label="Estimated bearing over time"></svg></div>
+<small>Seconds on the horizontal axis · bearing from array +Y · connected dots share a track · <strong>orange ticks mark possible humpbacks</strong></small>
+<audio controls preload="metadata"></audio><div id="examples"></div><div id="inspect"></div></section>
+<h2>Did the sound improve forecasts?</h2><p id="result"><strong>No confirmed replies.</strong> Neither primary excerpt yielded usable locations. On the mixed dates, 14 of 16 forecasts had no qualifying next bout. The two later sounds came 5 and 8 seconds later from unresolved sources. Only 3 of 16 horizons were free of detector alerts. Every training sound was in the low band, so score differences can arise from smoothing alone.</p><div id="results"></div>
+<p>The history baseline uses whether a second source was recently present. The model adds the current sound’s frequency band. A control uses the previous second instead. Lower squared probability error is better. “None” includes missed detections and rejected windows. Timing uses the first candidate bout starting 2–10 seconds later.</p>
+<footer><a href="audit.md">Leakage audit</a><a href="methods.md">Methods</a><a href="sessions.csv">Sessions</a><a href="events.csv">Tracks</a><a href="screen.csv">Species flags</a><a href="coverage.csv">Coverage</a><a href="chance.csv">Shuffles</a><a href="scores.csv">Scores</a><a href="code.zip">Code</a></footer>
+<script src="bundle.js"></script><script>
+const $=s=>document.querySelector(s),pick=$('#pick'),player=$('audio'),svg=$('svg')
+const status={train:'Training','old-mixed':'Prior · mixed risk','seen-date':'Previously seen date',primary:'New date · primary',mixed:'New date · mixed risk'}
+const tests=sessions.filter(s=>['primary','mixed'].includes(s.group)),sum=(xs,f)=>xs.reduce((a,v)=>a+f(v),0)
+$('#lead').textContent=sessions.length+' recordings · '+sessions.length*3+' minutes · '+new Set(sessions.map(s=>s.start.slice(0,10))).size+' dates. '+sum(tests,s=>s.tracks)+' repeated source tracks on '+tests.length+' new dates. The data fall short of the evidence required to claim predictable replies.'
+pick.innerHTML=sessions.map(s=>'<option value="'+s.i+'">'+s.start.slice(0,10)+' · '+status[s.group]+' · #'+s.i+' · '+s.hits+' hits</option>').join('')
+const x=t=>54+t*4.9,y=a=>222-a*.55
+function show(){
+ const s=sessions.find(s=>s.i==pick.value),e=s.events
+ player.src=s.i+'.wav'
+ $('#title').textContent=status[s.group]+' · '+s.start.replace('T',' ')+' UTC'
+ $('#counts').textContent=s.hits+' retained seconds · '+s.tracks+' repeated tracks · '+s.flagged+' of 177 screened seconds vetoed'
+ let m='',last={}
+ for(let a=0;a<=360;a+=90)m+='<path d="M54 '+y(a)+'h882" stroke="#23404d"/><text fill="#b6cdd5" x="8" y="'+(y(a)+5)+'">'+a+'°</text>'
+ for(let t=0;t<=180;t+=30)m+='<text fill="#b6cdd5" x="'+(x(t)-10)+'" y="259">'+t+'</text>'
+ for(const t of s.veto)m+='<rect x="'+x(t)+'" y="228" width="4.8" height="8" fill="#fcaf74"/>'
+ e.forEach((v,j)=>{const a=last[v.key];if(a&&Math.abs(v.bearing-a.bearing)<180)m+='<path stroke="#71daca" stroke-width="2" d="M'+x(a.t)+' '+y(a.bearing)+'L'+x(v.t)+' '+y(v.bearing)+'"/>';last[v.key]=v;m+='<circle data-j="'+j+'" cx="'+x(v.t)+'" cy="'+y(v.bearing)+'" r="5" fill="'+(a?'#73efd7':'#adbcd5')+'"><base href="../../outputs/OrcaLab/fjord/"><title>'+v.t+'s · source '+v.key+'</title></circle>'})
+ svg.innerHTML=m+'<path id="cursor" stroke="#fff8" pointer-events="none" d="M0 8v231"/>'
+ player.ontimeupdate=()=>$('#cursor').setAttribute('transform','translate('+x(player.currentTime)+',0)')
+ $('#examples').innerHTML=e.map(v=>'<button>'+v.t+'s · #'+v.key+'</button>').join('')
+ function inspect(j,play){
+  const v=e[j],p=s.pred.find(d=>d.t===v.t)
+  document.querySelectorAll('#examples button').forEach((b,k)=>b.classList.toggle('active',j===k))
+  if(play){player.currentTime=Math.max(0,v.t-1);player.play()}
+  $('#inspect').innerHTML='<b>Source #'+v.key+' · '+Math.round(v.bearing)+'° · '+Math.round(v.hz)+' Hz</b> · '+(v.ambiguous?'ambiguous link':v.count>1?'repeat observation':'first observation')+(p?'<p>Next detected bout · '+(p.next_t<0?'none in window':'#'+p.next_key+' after '+(p.next_t-v.t)+' s · '+p.who+' · '+p.what+' band')+'</p><table><tr><th>Target</th><th>Top prediction</th><th>Observed</th></tr>'+['who','when','what'].map(k=>{let [a,b]=Object.entries(p.prob[k].current).sort((a,b)=>b[1]-a[1])[0];return '<tr><td>'+k+'</td><td>'+a+' ('+Math.round(b*100)+'%)</td><td>'+p[k]+'</td></tr>'}).join('')+'</table>':'<p>Outside the forecast sample.</p>')
+ }
+ svg.querySelectorAll('circle').forEach(c=>c.onclick=()=>inspect(+c.dataset.j,true))
+ document.querySelectorAll('#examples button').forEach((b,j)=>b.onclick=()=>inspect(j,true))
+ if(e.length)inspect(Math.max(0,e.findIndex(v=>v.onset&&v.t<=169)),false);else $('#inspect').textContent='No seconds passed all filters. This does not establish silence.'
+}
+pick.value=17;pick.onchange=show;show()
+for(const group of ['primary','mixed']){
+ const all=tests.filter(s=>s.group===group),g=all.filter(s=>s.pred.length)
+ const mean=k=>(sum(g,s=>sum(s.pred,d=>d[k])/s.pred.length)/g.length).toFixed(4)
+ $('#results').innerHTML+='<b>'+status[group]+'</b> · '+sum(g,s=>s.pred.length)+' forecasts on '+g.length+' of '+all.length+' dates'+(g.length?'<table><tr><th>Equal date</th><th>History</th><th>+ sound</th><th>+ prior</th></tr>'+['who','when','what'].map(k=>'<tr><td>'+k+'</td>'+['base','current','previous'].map(v=>'<td>'+mean(k+'_'+v)+'</td>').join('')+'</tr>').join('')+'</table><br>':'<p>No score available.</p>')
+}
+</script><script>
+(async()=>{if(pick.options.length!==17)throw Error('count');for(let o of pick.options){pick.value=o.value;show();if(svg.querySelectorAll('circle').length!==sessions.find(s=>s.i==o.value).hits)throw Error('circles')}
+pick.value=85;show();document.querySelector('#examples button').click();await player.play();if(player.duration!==180)throw Error('duration');document.body.dataset.checked="ok"})().catch(e=>document.body.dataset.error=String(e))
+</script></html>

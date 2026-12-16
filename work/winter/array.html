@@ -1,0 +1,51 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Orca Lab · 36 days in Norway</title>
+<style>
+body{margin:5vw auto;padding:0 5vw;max-width:1000px;background:#061823;color:#e6f4f7;font:17px/1.58 system-ui}h1{font-size:clamp(38px,6vw,74px);letter-spacing:-.06em;line-height:1.04;margin:.4em 0}a,b,small{color:#81e4d3}section{padding:22px 0;border-top:1px solid #34505d;margin-top:26px}select,button{color:inherit;background:#133647;padding:10px;border:1px solid #547988;border-radius:6px;font-size:15px;cursor:pointer}audio,img,svg{width:100%;display:block}img,svg{cursor:crosshair}audio{margin-top:14px}.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}em{font-style:normal;color:#ffd075}td,th{text-align:left;border-bottom:1px solid #31505a;padding:.5em}table{width:100%}button:hover{border-color:#8fe7cc}p{max-width:83ch}
+</style>
+<a href="../index.html">← Orca Lab</a>　<a href="../winter/index.html">Original experiment</a>
+<h1>Which way did the sound come from?</h1>
+<small>SKJERVØY　/　36 DAILY MINUTES　/　DEVELOPMENT ONLY</small>
+<p id=summary></p>
+<section>
+<div class=row><select aria-label="UTC recording" id=day></select><select aria-label="Local group" id=group><option value=A>Triangle A · listen to A1</option><option value=B>Triangle B · listen to B1</option></select><button id=next>Next minute →</button></div>
+<p id=stats></p>
+<small>Frequency 10 kHz to 0 · relative to each frequency’s median power</small>
+<img id=spec alt="One-minute spectrogram">
+<svg id=chart viewBox="0 0 960 205" aria-label="Source bearings over time"></svg>
+<div class=row><small>● Local bearing　<em>● Humpback flag</em>　○ Shifted receiver</small><small>Click either plot to listen</small></div>
+<audio controls id=player></audio><div id=hits></div><p id=marks></p>
+<small>Directions run clockwise from grid +Y. Circles do not identify whales. Audio is peak-normalized separately for each channel.</small></section>
+<section><h2>December 17 · one area, six detections</h2>
+<p>Listen at 15–22 seconds. The rising sounds repeat. Both 1.2–3.5 and 3.5–8.2 kHz support the location in seconds 15 and 16. Masking the strongest transients moved each of the six estimates by at most 10 m. Neither check isolates a single call.</p>
+<p id=interpret></p>
+<p>Across all dates the local test produced 683 unambiguous directions across 4,320 triangle-seconds versus 26 after a 13-second shift. There were 1,297 overlapping triplets of similar bearings within five seconds versus 814 on average after shuffling. A sustained vessel sound could do this too. A triplet does not count as an animal or an exchange.</p>
+<p>Orange marks flag a humpback detector score of at least 0.10. The detector may miss non-song sounds. A low score leaves species unknown.</p></section><section><h2>Why the first 27 windows failed</h2>
+<p>Of 270 pair comparisons, 260 had timing peaks. Only three to five pairs agreed on any one position. Seven were required, so the extra receivers never got a vote. Rolling the channels out of sync produced a similar mean of 3.37 agreeing pairs versus 3.59 in sync. These windows overlap and come from only three clips.</p>
+<h2>Can we recover a known call?</h2><p>We added Pacific S01 recordings at 15 simulated positions in the original clips. Each cell counts locations recovered within 50 m after both receiver checks.</p>
+<table><tr><th>Signal / noise</th><th>Direct</th><th>Strong echoes</th></tr><tr><td>−20 dB</td><td>0 / 15</td><td>0 / 15</td></tr><tr><td>−10 dB</td><td>10 / 15</td><td>0 / 15</td></tr><tr><td>0 dB</td><td>15 / 15</td><td>12 / 15</td></tr><tr><td>+10 dB</td><td>15 / 15</td><td>14 / 15</td></tr></table>
+<p>Four echo cases passed both receiver checks with errors over 50 m. A location can look convincing and still be wrong. This simulation tests the method under controlled conditions. It cannot tell us which sounds were present in Norway.</p></section>
+<a href="details36.md">Methods</a>　<a href="audit.zip">Code and results</a>　<a href="../../../README.md">Project guide</a>
+<p><small>Audio excerpts and spectrograms derived from <a href="https://doi.org/10.3929/ethz-b-000722140">WhaleSonic, Rychen et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></p>
+<script src="results.js"></script><script>
+const $=s=>document.getElementById(s),day=$('day'),group=$('group'),player=$('player'),chart=$('chart')
+$('summary').textContent=result.summary;$('interpret').textContent=result.interpret
+for(let f of result.files)day.add(new Option(f.slice(0,10)+' · '+f.slice(12,17).replace('-',':')+' UTC',f))
+function draw(){
+ const f=day.value,g=group.value,rows=result.points.filter(r=>r.file===f&&r.group===g),real=rows.filter(r=>!r.shift)
+ $('stats').textContent=real.length+' local seconds · '+rows.filter(r=>r.shift).length+' shifted · Best array agreement '+Math.max(...result.grid[f])+'/10 pairs'
+ $('spec').src=f+g+'.jpg';player.src=f+g+'.wav'
+ chart.innerHTML=[0,90,180,270,360].map(a=>'<path stroke="#335464" d="M0 '+(170-a*.43)+'h960"/><text fill="#95bac8" y="'+(168-a*.43)+'">'+a+'°</text>').join('')+[0,10,20,30,40,50].map(t=>'<text fill="#95bac8" x="'+t*16+'" y="198">'+t+'s</text>').join('')+rows.map(r=>'<circle cx="'+(r.t*16+8)+'" cy="'+(170-r.angle*.43)+'" r="5" stroke="'+(r.shift?'#bbc8ce':'none')+'" fill="'+(r.shift?'none':r.score>=.1?'#ffd075':'#81e4d3')+'"><title>'+r.t+' s · '+Math.round(r.angle)+'°</title></circle>').join('')+'<path id="cursor" stroke="white" d="M0 0v178"/>'
+ $('hits').replaceChildren()
+ for(let r of result.hits.filter(r=>r.file===f)){
+ let b=document.createElement('button');b.textContent='Array · '+r.t+'–'+(r.t+6)+'s · '+r.fit+'/10 · A3 '+r.A3+'/5 · B3 '+r.B3+'/5'+(r.peak>=.1?' · HB flag':'')
+ b.onclick=()=>play(r.t);$('hits').append(b)
+ }
+ $('marks').replaceChildren()
+ for(let r of real){let b=document.createElement('button');b.textContent=r.t+'s · '+Math.round(r.angle)+'°';b.title='Humpback score '+r.score.toFixed(3);if(r.score>=.1)b.style.color='#ffd075';b.onclick=()=>play(r.t);$('marks').append(b)}
+}
+function play(t){player.currentTime=t;player.play()}
+player.ontimeupdate=()=>$('cursor').setAttribute('transform','translate('+player.currentTime*16+' 0)')
+for(let v of [chart,$('spec')])v.onclick=e=>play(60*(e.clientX-v.getBoundingClientRect().left)/v.clientWidth)
+day.onchange=group.onchange=draw;$('next').onclick=()=>{day.selectedIndex=(day.selectedIndex+1)%day.length;draw()}
+day.value=result.start[0];group.value=result.start[1];draw()
+</script></html>

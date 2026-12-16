@@ -1,0 +1,3 @@
+# Independent follow-up at East Point
+
+Transfer the exact contrast.py metric unchanged to every high-confidence S01 from the SIMRES selection files. The dates, counts and one annotation row were viewed for feasibility. No spectrograms or scores were examined. Report every date, including dates with 1–3 calls. Apply the Roberts Bank criteria separately to all dates, and to dates with at least ten S01s. Include every high-confidence S04 in the same files as an available control. Test if the median change is larger in S01 on shared dates. This added control is exploratory. Do not use model outputs for call selection.

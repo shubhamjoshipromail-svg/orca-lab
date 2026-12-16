@@ -1,0 +1,11 @@
+numpy
+scipy
+pandas
+torch
+torchvision
+Pillow
+soundfile
+scikit-learn
+safetensors
+requests
+onnxruntime

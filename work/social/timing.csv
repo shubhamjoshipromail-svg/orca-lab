@@ -1,0 +1,12 @@
+scope,id,visits,close_ordered_pairs,null_mean,null95
+all,17,0,0,0.0,0.0
+all,58,18,0,0.336,1.0
+all,60,9,0,0.0,0.0
+all,65,4,1,0.164,1.0
+all,84,44,2,2.326,4.0
+candidate,58,0,0,0.0,0.0
+candidate,84,0,0,0.0,0.0
+unflagged,58,1,0,0.0,0.0
+unflagged,60,0,0,0.0,0.0
+unflagged,65,0,0,0.0,0.0
+unflagged,84,0,0,0.0,0.0

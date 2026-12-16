@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Call sequences · OrcaLab</title>
+<style>
+:root{--bg:#0b1628;--p:#11213a;--p2:#172c4b;--ln:#24406a;--tx:#dbe7f3;--mu:#8aa3bf;--sf:#5fe0c4;--sf2:#2fa58d;--wa:#f2b56b;--er:#ff7a8a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:16px 22px;border-bottom:1px solid var(--ln);display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+h1{margin:0;font-size:21px;color:var(--sf)}h2{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu)}
+.scope{font-size:12px;color:var(--mu);flex:1}a{color:var(--sf)}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:14px;padding:14px 22px}
+section{background:var(--p);border:1px solid var(--ln);border-radius:8px;padding:12px}.full{grid-column:1/-1}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:end}label{font-size:12px;color:var(--mu);display:flex;flex-direction:column;gap:3px}
+select,button{background:var(--p2);color:var(--tx);border:1px solid var(--ln);border-radius:5px;padding:5px 8px;font:inherit}
+button{cursor:pointer}button:hover,select:focus{border-color:var(--sf)}
+#tl{width:100%;overflow-x:auto}svg text{fill:var(--mu);font-size:11px}.ev{cursor:pointer}.ev:hover{opacity:1!important}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:4px 6px;border-bottom:1px solid var(--ln);text-align:left}
+th{color:var(--mu);font-weight:500}tbody tr{cursor:pointer}tbody tr:hover,tr.sel{background:var(--p2)}
+#list{max-height:320px;overflow:auto}.bad{color:var(--er)}.ok{color:var(--sf)}
+#plot{width:100%;border-radius:5px;background:#000;min-height:80px;display:block}audio{width:100%;margin:8px 0}
+.cm td{text-align:center;cursor:pointer;min-width:52px}.cm th{text-align:center}
+.bar{height:9px;background:var(--sf2);border-radius:3px}.leg span{display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:12px;color:var(--mu)}
+.leg i{width:10px;height:10px;border-radius:2px;display:inline-block}.mu{color:var(--mu);font-size:12px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+main,header,body>div{max-width:1390px;margin:auto}select{max-width: min(440px,80vw)}td{overflow-wrap:anywhere}#sel table{table-layout:fixed}#sel th{width:72px}#plot{max-height:195px}#list{max-height:460px}#cm{overflow:auto}strong{line-height:1.22}</style></head><body>
+<header><h1>Call sequences</h1><a href="../index.html">OrcaLab ↗</a><a href="Report.md">Research notes</a><a href="forecast.csv">Predictions</a></header>
+<div style="padding:16px 24px 0"><h2>EAST POINT　 /　 72 NEXT CALLS</h2><strong style="font-size:24px">70 were S04. Both S10 calls surprised the model.</strong><p>Choose an event to hear its center. The seven excerpts below follow one bout in order, with the pauses removed. The fourth S04 was followed by S10. We cannot identify a second caller.</p>
+<div class="ctl" id="bout"></div>
+<div class="ctl" style="align-items:center;margin-top:10px"><label>34-second recording · original timing<select id="layer"><option value="bout">Full mix</option><option value="sustained">Sustained sounds</option><option value="transients">Short transients</option><option value="bed">Background estimate</option></select></label><audio style="max-width:520px" id="full" controls src="bout.wav" preload="metadata"></audio><span id="now"></span></div>
+<small class="mu">Switch layers at the same time point. These estimates can contain several sound sources. The 24 kHz listening copy excludes ultrasound.</small></div><main>
+<section class="full"><div class="ctl">
+<label>Classifier<select id="mode"><option value="frozen">Original CNN</option><option value="fusion">Exploratory combined</option><option value="readout">Exploratory readout</option></select></label><label>File<select id="fFile"></select></label><label>Type<select id="fType"></select></label>
+<label>Truth<select id="fTruth"></select></label>
+<label>Agreement<select id="fDis"><option value="">all</option><option value="d">disagreement</option><option value="a">agreement</option></select></label>
+<button id="reset">Reset filters</button><span id="count" class="mu"></span></div></section>
+<section class="full"><h2>Labeled events and sampled gaps · seconds</h2>
+<div class="leg" id="leg"></div><div id="tl"></div></section>
+<section><h2>Events</h2><div id="list"></div></section>
+<section><h2>Selected excerpt</h2><div id="sel" class="mu">Select an event.</div></section>
+<section><h2>Filtered across files · annotations by prediction</h2><div id="cm"></div></section>
+<section><h2>Next-call log loss · lower is better</h2><div id="mc"></div></section>
+</main>
+<script src="data.js"></script>
+<script>
+(function(){
+const D=typeof DATA!=='undefined'?DATA:{rows:[],metrics:[],classes:[]};
+const R=(D.rows||[]).map((r,i)=>Object.assign({_i:i},r)),C=D.classes&&D.classes.length?D.classes:['call','whistle','click','gap'];
+const COL={call:'#5fe0c4',whistle:'#7fb2ff',click:'#f2b56b',gap:'#5c6f88'};const col=c=>COL[c]||'#c9a0ff';
+const $=id=>document.getElementById(id);
+function el(t,a,...k){const e=document.createElement(t);for(const x in a||{}){if(x==='on')for(const v in a.on)e.addEventListener(v,a.on[v]);else if(x==='text')e.textContent=a[x];else e.setAttribute(x,a[x])}k.forEach(c=>c!=null&&e.append(c));return e}
+function sv(t,a){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const x in a)e.setAttribute(x,a[x]);return e}
+const uniq=k=>[...new Set(R.map(r=>r[k]))].filter(v=>v!==''&&v!=null).sort();
+function opts(s,vals,all){s.replaceChildren(...(all?[el('option',{value:'',text:all})]:[]),...vals.map(v=>el('option',{value:v,text:v})))}
+const files=uniq('file');opts($('fFile'),files);opts($('fType'),uniq('type'),'all types');opts($('fTruth'),C,'all classes');
+C.forEach(c=>$('leg').append(el('span',{},el('i',{style:'background:'+col(c)}),'pred '+c)));
+$('leg').append(el('span',{},el('i',{style:'border:2px solid #ff7a8a'}),'disagreement'),el('span',{},el('i',{style:'background:#8aa3bf;height:2px'}),'bout'));
+let st={file:files[0]||'',type:'',truth:'',dis:'',pred:'',sel:null};
+const fmt=(x,d=2)=>Number.isFinite(+x)?(+x).toFixed(d):'—';
+const match=r=>(!st.type||r.type===st.type)&&(!st.truth||r.truth===st.truth)&&(!st.pred||r.pred===st.pred)&&(!st.dis||(st.dis==='d')===(r.truth!==r.pred));
+function render(){
+ $('fFile').value=st.file;$('fType').value=st.type;$('fTruth').value=st.truth;$('fDis').value=st.dis;
+ const fr=R.filter(r=>r.file===st.file).sort((a,b)=>a.start-b.start),fm=R.filter(match),vis=fr.filter(match);
+ $('count').textContent=`${vis.length}/${fr.length} events in file · ${fm.length}/${R.length} overall${st.pred?' · pred='+st.pred:''}`;
+ timeline(fr);list(vis);cm(fm);detail();
+}
+function timeline(fr){
+ const box=$('tl');box.replaceChildren();if(!fr.length){box.textContent='No events.';return}
+ const t0=Math.min(...fr.map(r=>+r.start)),t1=Math.max(...fr.map(r=>+r.end)),span=Math.max(t1-t0,1e-6);
+ const W=Math.max(box.clientWidth||900,Math.min(fr.length*6,8000)),L=93,lh=24,H=C.length*lh+44,x=t=>L+(t-t0)/span*(W-L-10);
+ const s=sv('svg',{width:W,height:H,role:'img','aria-label':'event timeline'});
+ C.forEach((c,i)=>{s.append(sv('line',{x1:L,x2:W-10,y1:14+i*lh+lh/2,y2:14+i*lh+lh/2,stroke:'#1d3658'}));const t=sv('text',{x:4,y:14+i*lh+lh/2+4});t.textContent='truth '+c;s.append(t)});
+ const g={};fr.forEach(r=>{if(r.group)(g[r.group]=g[r.group]||[]).push(r)});
+ Object.values(g).forEach(a=>{const y=H-24;s.append(sv('line',{x1:x(Math.min(...a.map(r=>+r.start))),x2:x(Math.max(...a.map(r=>+r.end))),y1:y,y2:y,stroke:'#8aa3bf','stroke-width':2}))});
+ for(let k=0;k<=5;k++){const t=t0+span*k/5,tx=sv('text',{x:x(t),y:H-6,'text-anchor':k?k==5?'end':'middle':'start'});tx.textContent=fmt(t,1)+'s';s.append(tx)}
+ fr.forEach(r=>{const i=Math.max(0,C.indexOf(r.truth)),d=r.truth!==r.pred,sel=st.sel===r._i;
+  const e=sv('rect',{class:'ev',x:x(r.start),y:14+i*lh+3,width:Math.max(2,x(r.end)-x(r.start)),height:lh-6,rx:2,fill:col(r.pred),opacity:match(r)?.95:.18,
+   stroke:sel?'#fff':d?'#ff7a8a':'none','stroke-width':sel?2.5:1.5});
+  const ti=sv('title',{});ti.textContent=`${r.id} · ${r.type} · truth ${r.truth} → pred ${r.pred} (${fmt(r.score)}) · ${fmt(r.start)}–${fmt(r.end)}s${r.group?' · bout '+r.group:''}`;
+  e.append(ti);e.addEventListener('click',()=>pick(r._i));s.append(e)});
+ box.append(s);
+}
+function list(v){
+ const tb=el('tbody');v.slice(0,500).forEach(r=>{const d=r.truth!==r.pred;
+  tb.append(el('tr',{class:st.sel===r._i?'sel':'',on:{click:()=>pick(r._i)}},el('td',{text:r.id}),el('td',{text:fmt(r.start)}),el('td',{text:r.type}),
+   el('td',{text:r.truth}),el('td',{class:d?'bad':'ok',text:r.pred}),el('td',{text:fmt(r.score)}),el('td',{text:r.group||'—'})))});
+ const h=el('tr');['id','start s','type','truth','pred','score','bout'].forEach(t=>h.append(el('th',{text:t})));
+ $('list').replaceChildren(el('table',{},el('thead',{},h),tb),v.length>500?el('p',{class:'mu',text:`Showing 500 of ${v.length}.`}):"");
+}
+function cm(v){
+ const m=C.map(()=>C.map(()=>0));v.forEach(r=>{const a=C.indexOf(r.truth),b=C.indexOf(r.pred);if(a>=0&&b>=0)m[a][b]++});
+ const mx=Math.max(1,...m.flat()),h=el('tr',{},el('th'));C.forEach(c=>h.append(el('th',{text:c})));
+ const tb=el('tbody');C.forEach((c,i)=>{const n=m[i].reduce((a,b)=>a+b,0),tr=el('tr',{},el('th',{text:c}));
+  C.forEach((p,j)=>{const a=m[i][j]/mx,on=st.truth===c&&st.pred===p;
+   tr.append(el('td',{title:`truth ${c}, pred ${p}: ${m[i][j]} (${n?fmt(100*m[i][j]/n,1):0}% of row)`,
+    style:`background:rgba(${i===j?'95,224,196':'255,122,138'},${.08+.7*a});${on?'outline:2px solid #fff':''}`,text:m[i][j],
+    on:{click:()=>{const off=on;st.truth=off?'':c;st.pred=off?'':p;st.dis='';render()}}}))});tb.append(tr)});
+ const acc=v.length?v.filter(r=>r.truth===r.pred).length/v.length:NaN;
+ $('cm').replaceChildren(el('table',{class:'cm'},el('thead',{},h),tb),el('p',{class:'mu',text:`n=${v.length} · accuracy ${fmt(100*acc,1)}% · click a cell to filter (again to clear)`}));
+}
+function models(){
+ const ms=(D.metrics||[]).slice().sort((a,b)=>a.loss-b.loss),mx=Math.max(1e-9,...ms.map(m=>+m.loss||0)),tb=el('tbody');
+ ms.forEach((m,i)=>tb.append(el('tr',{},el('td',{text:(i?'':'★ ')+m.model}),el('td',{text:fmt(m.loss,3)}),
+  el('td',{style:'width:40%'},el('div',{class:'bar',style:`width:${100*m.loss/mx}%`})),el('td',{text:fmt(100*m.accuracy,1)+'%'}))));
+ const h=el('tr');['model','log loss','','accuracy'].forEach(t=>h.append(el('th',{text:t})));
+ $('mc').replaceChildren(ms.length?el('table',{},el('thead',{},h),tb):el('p',{class:'mu',text:'No metrics.'}));
+}
+function detail(){
+ const r=R[st.sel],b=$('sel');if(!r||r.file!==st.file){b.replaceChildren(el('p',{class:'mu',text:'Select an event (←/→ steps through file).'}));return}
+ const kv=[['id',r.id],['file',r.file],['day',r.day],['site',r.site],['type',r.type],['time',`${fmt(r.start)}–${fmt(r.end)} s (${fmt(r.end-r.start)} s)`],
+  ['truth',r.truth],['pred',r.pred],['score',fmt(r.score,3)],['bout',r.group||'—']],tb=el('tbody');
+ kv.forEach(([k,v])=>tb.append(el('tr',{},el('th',{text:k}),el('td',{class:k==='pred'?(r.truth===r.pred?'ok':'bad'):'',text:v}))));
+ const img=el('img',{id:'plot',alt:'spectrogram '+r.id,src:'plots/'+encodeURIComponent(r.id)+'.jpg'});img.onerror=()=>img.replaceWith(el('p',{class:'mu',text:'Spectrogram unavailable.'}));
+ b.replaceChildren(img,el('audio',{controls:'',preload:'metadata',src:'audio/'+encodeURIComponent(r.id)+'.wav'}),el('table',{},tb));
+ b.append(el('p',{text:'640 ms midpoint · listening range 0–12 kHz. Timing labels cover the original annotation. Gap means an unmarked interval.'}));
+ if(r.stems)for(const track of ['sustained','transients','bed'])b.append(el('span',{text:track+' · estimated'}),el('audio',{controls:'',preload:'metadata',src:'review/'+r.id+'_'+track+'.flac'}));
+}
+function pick(i){st.sel=i;st.file=R[i].file;render()}
+$('fFile').onchange=e=>{st.file=e.target.value;st.sel=null;render()};
+$('fType').onchange=e=>{st.type=e.target.value;render()};$('fTruth').onchange=e=>{st.truth=e.target.value;render()};
+$('fDis').onchange=e=>{st.dis=e.target.value;render()};$('reset').onclick=()=>{Object.assign(st,{type:'',truth:'',dis:'',pred:''});render()};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ const fr=R.filter(r=>r.file===st.file).sort((a,b)=>a.start-b.start);if(!fr.length)return;
+ const k=fr.findIndex(r=>r._i===st.sel),n=k<0?0:Math.min(fr.length-1,Math.max(0,k+(e.key==='ArrowRight'?1:-1)));pick(fr[n]._i)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,150)});
+let player,queue=[];
+function stop(){if(player){player.pause();player.onended=null}queue=[]}
+function play(){$("full").pause();if(!queue.length)return;const r=queue.shift();pick(r._i);player=$('sel').querySelector('audio');player.onended=play;player.play().catch(()=>{})}
+const series=R.filter(r=>r.group==='B525').sort((a,b)=>a.start-b.start);
+$('bout').append(el('button',{text:'▶ Play excerpts',on:{click:()=>{stop();queue=series.slice();play()}}}),el('button',{text:'Stop',on:{click:stop}}));
+series.forEach(r=>$('bout').append(el('button',{text:r.type+' · '+r.start.toFixed(1)+'s',style:r.type==='S10'?'color:#ffc86d':'',on:{click:()=>{stop();pick(r._i)}}})));
+$('mode').onchange=e=>{const m=e.target.value;R.forEach(r=>{r.pred=r[m];r.score=r[m==='readout'?'confidence':m+'_score']});render()};
+$('bout').append(el('button',{text:'Compare separated audio',on:{click:()=>pick(R.find(r=>r.stems&&r.truth==='call')._i)}}));
+const full=$('full');full.onplay=stop;
+$('layer').onchange=()=>{const pos=full.currentTime,run=!full.paused;full.onloadedmetadata=()=>{full.currentTime=pos;if(run)full.play()};full.src=$('layer').value+'.wav';full.load()};
+full.ontimeupdate=()=>{const t=full.currentTime+64;const c=series.find(r=>r.start<=t&&t<r.end);$('now').textContent=t.toFixed(1)+' s · '+(c?c.type:'between labels')};
+models();pick(series[4]._i);
+})();
+</script></body></html>

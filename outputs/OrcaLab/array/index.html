@@ -1,0 +1,35 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Orca Lab · 16 hydrophones</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1000px;padding:4vw;background:#081c27;color:#ecf5f5;font:16px/1.57 system-ui}a,small{color:#83ebd5}p{color:#bcd0db;max-width:800px}h1{font-size:clamp(36px,6vw,66px);line-height:1.02;letter-spacing:-.05em}h2{letter-spacing:-.03em}button,select{font:inherit;padding:9px;color:white;background:#173645;border:1px solid #436176;border-radius:6px;cursor:pointer}section{border-top:1px solid #305064;margin-top:28px;padding-top:12px}audio{vertical-align:middle;width:min(440px,100%)}#bars{display:grid;grid-template-columns:repeat(46,1fr);height:180px;gap:2px;background:#0c2633;margin-top:18px}#bars button{border-radius:1px;background:transparent;border:0;position:relative;padding:0}#bars i{position:absolute;bottom:0;left:0;right:0}button:hover,.on{outline:2px solid white}b{color:#83ebd5}strong{color:#ffc080}.axis{display:flex;justify-content:space-between;font-size:13px;color:#bbcfda}table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:9px;border-bottom:1px solid #284857}td:first-child,th:first-child{text-align:left}.box{overflow:auto}#status{color:white}label{display:inline-block;margin:4px 0}#summary{color:white;font-size:18px}</style>
+<a href="../index.html">← Orca Lab</a>　<small>29 DEC 2023　 /　 TVERRFJORD</small>
+<h1>Do the other sensors<br>hear the same directions?</h1><p><strong>Species correction</strong> · WhaleSonic field notes identify humpbacks alongside orcas on December 12 (recording 31) and December 29 (65). Treat sounds from these excerpts as mixed species. <a href="../fjord/index.html">Updated tracking and audit ↗</a></p>
+<p>Four buoys each carried four hydrophones. We estimated two bearings from the A sensors, then tested each unused set of four without changing the times. These are nearby sensors observing one event.</p>
+<p id="summary"></p>
+<div class="box"><table><thead><tr><th>Sensor set</th><th>11:01:58 UTC</th><th>11:02:03 UTC</th></tr></thead><tbody id="table"></tbody></table></div>
+<label>Window <select id="width"><option value="1">1 s · original test</option><option value="2">2 s · follow-up</option></select></label>
+<p>A dash means no qualifying location fit. Green means within 8° of the original bearing. A star marks a fit that passed the corresponding tone check. The longer test allows several estimates and shows the nearest one.</p>
+<section><h2>When do the arrival times match?</h2>
+<p>For each original direction, we tested its six expected delays on the unused sensors across 46 seconds. Select a band to see whether the same pattern appears at high frequencies. Click a bar to listen from that second.</p>
+<label>Target <select id="target"><option value="113">313° · 11:01:58</option><option value="118">121° · 11:02:03</option></select></label>
+<label>Frequency <select id="band"><option value="800-8500">0.8–8.5 kHz</option><option value="800-3000">0.8–3 kHz</option><option value="3000-8500">3–8.5 kHz</option></select></label>
+<div id="bars"></div><div class="axis"><span>11:01:35 UTC</span><span>11:02:20 UTC</span></div>
+<p id="status"></p>
+<label>Buoy C <select id="channel"><option>A</option><option>B</option><option>C</option><option>Top</option></select></label>　<audio controls id="player" src="A.wav"></audio> <button id="pair">Play both</button>
+<p>The <b>green bar</b> marks the original second. Heights show the median peak relative to background correlation, rescaled for each view. Audio plays the selected physical sensor across the full listening band. The recordings include all sounds present.</p></section>
+<section><h2>Could each buoy confirm the turn?</h2><p>We also measured the change in incoming direction using only the half-meter array on each buoy. The predicted angles vary with buoy position. A measurement needs a consistent local wave direction in both seconds to count.</p>
+<table><thead><tr><th>Buoy</th><th>Expected</th><th>Measured</th><th>Result</th></tr></thead><tbody id="local"></tbody></table>
+<p>Even if two directions repeat, this cannot establish a response, confirm species, or tell how many whales called.</p>
+<a href="methods.md">Research notes</a> · <a href="matches.csv">Sensor matches</a> · <a href="baselines.csv">Delay tests</a> · <a href="../cadence/index.html">Pacific call order →</a>
+</section><script src="array.js"></script><script>
+const $=id=>document.getElementById(id),player=$('player'),names=['A','B','C','Top'],times=[113,118],row=(c,t)=>results.matches.find(x=>x.channel===c&&x.second===t)
+function table(){let w=$('width').value;$('table').innerHTML=names.map(c=>'<tr><td>'+c+(c==='A'?' · original':'')+'</td>'+times.map(t=>{let x=row(c,t),v=x['angle'+w],tag=x['delta'+w]<=8?'b':'strong';return '<td>'+(v==null?'—':'<'+tag+'>'+v.toFixed(1)+'°'+(x['tonal'+w]?' *':'')+'</'+tag+'>')+'</td>'}).join('')+'</tr>').join('')}
+let n=names.slice(1).filter(c=>times.every(t=>row(c,t).delta1!=null&&row(c,t).delta1<=8&&row(c,t).tonal1)).length
+$('summary').textContent=n+' of 3 unused sets recovered both bearings with tonal support in the original seconds. The planned threshold was 2 of 3.'
+function draw(){let k=+$('target').value,band=$('band').value,z=results.traces[band+'-'+k],m=Math.max(...z);$('bars').replaceChildren()
+z.forEach((v,i)=>{let b=document.createElement('button');b.title='Second '+(90+i)+' · score '+v;b.setAttribute('aria-label',b.title);b.innerHTML='<i style="height:'+100*v/m+'%;background:'+(i===k-90?'#83ebd5':'#47788c')+'"></i>';b.onclick=()=>play(i);$('bars').append(b)})
+let a=results.bands.find(r=>r.template===k&&r.low+'-'+r.high===band);$('status').textContent='Target rank '+a.rank+' of 46　·　Score '+a.score+' vs '+a.swapped+' at the other time　·　'+a.baselines+'/6 buoy pairs supported';tick()}
+function tick(){[...$('bars').children].forEach((b,i)=>b.classList.toggle('on',i===Math.floor(player.currentTime)))}
+function play(i){player.currentTime=i;player.play().catch(()=>{})}
+$('channel').onchange=()=>{let t=player.currentTime,go=!player.paused;player.src=$('channel').value+'.wav';player.onloadedmetadata=()=>{player.currentTime=t;if(go)play(t)}};player.ontimeupdate=tick;$('pair').onclick=()=>play(21);$('width').onchange=table;$('target').onchange=$('band').onchange=draw
+$('local').innerHTML=results.angles.map(x=>'<tr><td>'+x.buoy+'</td><td>'+x.expected+'°</td><td>'+(x.usable?x.observed+'°':'—')+'</td><td>'+(x.supports?'Within 20°':x.usable?'Outside 20°':'Unstable')+'</td></tr>').join('');table();draw()
+</script></html>

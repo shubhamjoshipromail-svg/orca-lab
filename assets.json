@@ -1,0 +1,50 @@
+[
+  {
+    "file": "fjord-inputs.zip",
+    "sha256": "d4b80a566222b2435f682ee18285c0e214099275d55293dcae1469a1e17faec5",
+    "bytes": 498748189,
+    "files": 80
+  },
+  {
+    "file": "norway.zip",
+    "sha256": "b96808c1a573071a07a4dfe2eb2aa0cc018e215e9cc577a1871af8946fbc7773",
+    "bytes": 445692500,
+    "files": 4042
+  },
+  {
+    "file": "pacific.zip",
+    "sha256": "f32bfe88e1d98d17dd7bc9dbf1646733abb5ab5f76096a63de70a66b05f3b616",
+    "bytes": 665876179,
+    "files": 14886
+  },
+  {
+    "file": "research.zip",
+    "sha256": "71334cdb0fc549465a0bdb20b84e454ec522223ae0fddb5ca8db7c3e60b39f65",
+    "bytes": 422269454,
+    "files": 1856
+  },
+  {
+    "file": "social-inputs.zip",
+    "sha256": "11852dcefe32c77970e0488b5ee9bc934e7d45aa76a2dd115e3d419f386215d1",
+    "bytes": 59439279,
+    "files": 2
+  },
+  {
+    "file": "tags.zip",
+    "sha256": "1ca86b6eff730f7ed43442658ea96b8f8cf58c292d04d9a0b77bfce0885b5053",
+    "bytes": 158001012,
+    "files": 944
+  },
+  {
+    "file": "tracks-inputs.zip",
+    "sha256": "918a58e64f2789b714fe2c4e74767b265044aa878f5737466139449755b8acf0",
+    "bytes": 609157327,
+    "files": 72
+  },
+  {
+    "file": "winter-inputs.zip",
+    "sha256": "370071ce3c5480a43014b7345a0bd3ae188f4974f1971151bed9d10323109be4",
+    "bytes": 100753158,
+    "files": 7
+  }
+]

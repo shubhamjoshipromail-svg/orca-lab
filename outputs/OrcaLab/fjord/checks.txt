@@ -1,0 +1,32 @@
+chorus/labels.csv 3143 role counts {'test': 662, 'fit': 2261, 'external': 220}
+day shared across roles 0 of 17 distinct
+file shared across roles 0 of 158 distinct
+sha shared across roles 0 of 3143 distinct
+forecast/predictions.csv 844 role counts {'fit': 473, 'unseen': 371}
+dep shared across roles 0 of 5 distinct
+file shared across roles 0 of 36 distinct
+sha shared across roles 0 of 844 distinct
+last >= origin 0
+chorus targets by id Counter({'S04': 70, 'S10': 2})
+units train/test file 86 28 intersection 0
+units train/test date 14 24 intersection 0
+switches/predictions.csv previously used unit test origins (file + end rounded to ms) 378 / 378
+exchange/measurements.csv previously used unit test origins (file + end rounded to ms) 0 / 378
+cadence/timing.csv previously used unit test origins (file + end rounded to ms) 378 / 378
+3 2023-11-27 humpback mentions in no fields
+9 2023-12-01 humpback mentions in no fields
+12 2023-12-02 humpback mentions in no fields
+23 2023-12-10 humpback mentions in no fields
+31 2023-12-12 humpback mentions in 4
+65 2023-12-29 humpback mentions in 0,4
+85 2024-01-08 humpback mentions in no fields
+10 2023-12-02 humpback mentions in no fields
+11 2023-12-02 humpback mentions in no fields
+30 2023-12-12 humpback mentions in no fields
+17 2023-12-04 humpback mentions in 5
+58 2023-12-24 humpback mentions in 5
+60 2023-12-25 humpback mentions in 0,5
+61 2023-12-26 humpback mentions in 5
+39 2023-12-18 humpback mentions in no fields
+44 2023-12-19 humpback mentions in no fields
+57 2023-12-23 humpback mentions in no fields

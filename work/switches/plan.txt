@@ -1,0 +1,1 @@
+Primary = equal date mean base minus history Brier, require positive lower date-bootstrap bound plus both sites positive and majority days improved at each. High only and 5s sensitivity. No refitting after evaluation.

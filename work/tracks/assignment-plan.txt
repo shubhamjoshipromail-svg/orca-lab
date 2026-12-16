@@ -1,0 +1,1 @@
+100 nonreused pairs of EP call clips, one S01 and one S04 each, random path assignment. Equal nominal +6 dB, same center. Fixed classifier trained only on catalog BP/RB. Match bearings before checking assignments. Primary is coherent mask, compare simple beam and clean. All failures count in end-to-end score.

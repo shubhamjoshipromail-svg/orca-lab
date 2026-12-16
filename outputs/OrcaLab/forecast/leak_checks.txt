@@ -1,0 +1,1 @@
+PASS • held-out labels do not affect weights or predictions • held-out covariates cannot change training scaling or coefficients • duplicates, overlapping periods and future inputs rejected

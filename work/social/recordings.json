@@ -1,0 +1,37 @@
+[
+  {
+    "id": 17,
+    "offset_s": 1200,
+    "duration_s": 1500,
+    "file": "2023-12-04--08-51-30--01-37-30.hdf5",
+    "context": "Dense orca calls and click bursts from the start. Humpback whales from 08h54, fin whales from 09h05. Engine noise dominant throughout. Orca calls more dense after 09h21. Engine noise increases after 09h46, cetacean calls become isolated. Brief dense orca clicks at 10h26. High-frequency anthropogenic noise at end."
+  },
+  {
+    "id": 58,
+    "offset_s": 120,
+    "duration_s": 1500,
+    "file": "2023-12-24--09-44-48--01-15-12.hdf5",
+    "context": "High density, high intensity orca calls and clicks from start. Low engine noise. Humpback whales audible at lower density. Isolated orca click bursts. Orca call density decreases after 10h14, engine noise increases. Engine noise low after 10h24, orcas decrease further, isolated humpbacks. Orca density high again from 10h36, engine noise low until end."
+  },
+  {
+    "id": 60,
+    "offset_s": 120,
+    "duration_s": 1500,
+    "file": "2023-12-25--09-22-30--01-32-30.hdf5",
+    "context": "No engine noise. Frequent high intensity orca click trains, orca calls most prominent. High density orca calls from 09h32. Humpback whales high density and intensity from 09h41, orcas decrease, humpbacks most prominent. Humpbacks decrease after 10h09. Engine noise increases after 10h19, becomes most prominent. Orca calls medium density from 10h37, engine noise medium intensity, humpbacks continue until end."
+  },
+  {
+    "id": 65,
+    "offset_s": 120,
+    "duration_s": 1500,
+    "file": "2023-12-29--11-00-00--01-00-00.hdf5",
+    "context": "Little to no engine noise. Orca calls high density, high intensity, most prominent from start. Engine noise increases after 11h22, becomes most prominent but orca calls continue high density. Engine noise decreases after 11h45, orca calls most prominent again. Frequent biotic non-vocal sounds, possibly orca tail slaps. Orcas continue high intensity until end."
+  },
+  {
+    "id": 84,
+    "offset_s": 120,
+    "duration_s": 1500,
+    "file": "2024-01-08--09-30-47--01-38-52.hdf5",
+    "context": "Continuation with all 4 buoys. Constant 22 kHz anthropogenic noise. Orca calls and clicks high density, high intensity from 09h32. Humpbacks and orcas most prominent, engine noise low. Engine noise medium after 10h17, orcas medium intensity, isolated sperm whale clicks. Humpbacks most prominent. Orca and humpback both high density and intensity from 10h37, engine noise medium with bursts until end."
+  }
+]

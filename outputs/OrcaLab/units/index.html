@@ -1,0 +1,46 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Orca Lab · Shared call patterns</title>
+<style>
+*{box-sizing:border-box}body{background:#061b25;color:#f4f6ef;font:16px/1.55 system-ui;margin:auto;max-width:1160px;padding:4vw}small,a,em{color:#86e0ce;font-style:normal}h1{letter-spacing:-.05em;font-size:clamp(36px,5vw,64px);line-height:1.05;margin:25px 0 12px}h2{letter-spacing:-.03em}p{color:#bbd2da;max-width:800px}button,select{max-width:100%;background:#163646;color:white;border:1px solid #37586b;border-radius:7px;padding:8px;font:inherit;margin:2px;cursor:pointer}button:hover,button:focus,select:focus{outline:2px solid #85e6d6}main{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{min-width:0;background:#0c2836;border-radius:16px;padding:18px}figure{position:relative;margin:10px 0}img{width:100%;height:176px;display:block}i{position:absolute;inset:0 auto 0 0;border:2px solid #80ffe5;background:#83ffdd18}audio{width:100%;height:35px;margin:10px 0}strong{color:#ffce90}td,th{text-align:left;padding:8px;border-bottom:1px solid #315060}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}footer{margin:30px 0}footer a{margin-right:16px}@media(max-width:760px){main{grid-template-columns:1fr}table{font-size:13px}td,th{padding:5px}}
+</style>
+<a href="../index.html">← Orca Lab</a>　<small>NE PACIFIC　 /　 24 HELD-OUT DATES</small>
+<h1>Do calls share a sound?</h1>
+<p>One 240 ms pattern stood out in both S01 and S10 during training. On two other hydrophones it matched <strong>5 of 118 S01</strong> calls and <strong>0 of 10 S10</strong> calls. All five came from two days at Boundary Pass. Evidence for reuse remains weak.</p>
+<h2>Listen side by side</h2>
+<p>The outline marks the highest scoring window, even on a miss. Each plot spans one entire call, from 0.4 kHz at the bottom to 7.6 kHz at the top. Playback levels are normalized. Start at low volume.</p>
+<main><article></article><article></article></main>
+<p><small>A hit must exceed 0.3192 before rounding and beat the best backward match. The quiet-window check repeats scoring with the energy filter removed. A switch means the next annotated call changes type. Caller identity is unknown.</small></p>
+<h2>Can the patterns predict a switch?</h2>
+<table><thead><tr><th>Model</th><th>ROC AUC</th><th>Gain by date</th><th>95% interval</th></tr></thead><tbody>
+<tr><td>Call + history</td><td>0.7050</td><td>Reference</td><td>—</td></tr>
+<tr><td>+ 48 patterns</td><td>0.6914</td><td>+0.0021</td><td>−0.0049 to +0.0096</td></tr>
+<tr><td>+ backward patterns</td><td>0.6958</td><td>+0.0067</td><td>−0.0043 to +0.0195</td></tr>
+<tr><td>+ previous second</td><td>0.6936</td><td>−0.0061</td><td>−0.0134 to +0.0004</td></tr>
+<tr><td>+ whole-call shape</td><td>0.7011</td><td>−0.0096</td><td>−0.0174 to −0.0030</td></tr></tbody></table>
+<p>Positive gain means lower squared probability error, giving each day equal weight. The patterns improved 10 of 24 days. The original filter left 290 of 378 pre-call controls empty. Keeping quiet windows reduced that to two and the pattern gain fell to −0.0007. Neither test supports reliable improvement.</p>
+<footer><a href="methods.md">Methods</a><a href="predictions.csv">Predictions</a><a href="transfer.csv">By site</a><a href="sensitivity.csv">Quiet-window check</a><a href="code.zip">Code & plan</a></footer>
+<script src="data.js"></script><script>
+const types=[...new Set(clips.map(c=>c.type))].sort(),pct=x=>Math.round(100*x)+'%'
+document.querySelectorAll('article').forEach((panel,j)=>{
+ panel.innerHTML='<select aria-label="Call type">'+['All types',...types].map(t=>'<option>'+t+'</option>').join('')+'</select><select aria-label="Site"><option value="">Both sites</option><option value="BP">Boundary Pass</option><option value="RB">Roberts Bank</option></select><select aria-label="Order"><option>Best first</option><option>By date</option><option>Hits only</option><option>Misses only</option></select><div></div>'
+ const [type,site,sort]=panel.querySelectorAll('select'),view=panel.querySelector('div')
+ type.value=info.pair[j];site.value=j?'RB':'BP'
+ function show(n=0){
+ const list=clips.filter(c=>(!type.selectedIndex||c.type===type.value)&&(!site.value||c.site===site.value)&&(sort.selectedIndex<2||c.hit===(sort.selectedIndex===2))).sort((a,b)=>sort.selectedIndex===1?a.day.localeCompare(b.day)||a.start-b.start:b.score-a.score)
+ if(!list.length){view.textContent='No calls fit this selection.';return}
+ n=(n+list.length)%list.length
+ const c=list[n],file='audio/'+c.id,day=c.day.replace(/(....)(..)(..)/,'$1-$2-$3')
+ view.innerHTML=`<p><button aria-label="Previous">←</button> ${n+1} / ${list.length} <button aria-label="Next">→</button>　<em>${day} · ${c.site} · ${c.type}</em></p>
+ <figure><img src="${file}.png" alt="Call spectrogram">${c.blank?'':'<i style="left:'+100*c.pos/c.duration+'%;width:'+24/c.duration+'%"></i>'}</figure>
+ <strong>${c.blank?'Filtered out':c.hit?'Hit':'Miss'}</strong> · ${c.duration.toFixed(2)} s ${c.blank?'':'· score '+c.score.toFixed(3)+' · margin '+c.margin.toFixed(3)}
+ <audio controls preload="none" src="${file}.wav"></audio>
+ <button>Full call</button> ${c.blank?'':'<button>240 ms at '+c.pos.toFixed(2)+' s</button>'}
+ <p>Quiet-window check · ${c.dense?'hit':'miss'}<br>Next label · ${c.type} → ${c.nxt}<br>Switch probability · ${pct(c.base)} baseline / ${pct(c.pred)} with patterns</p>`
+ const [prev,next,full,part]=view.querySelectorAll('button'),player=view.querySelector('audio')
+ prev.onclick=()=>show(n-1);next.onclick=()=>show(n+1)
+ function play(s){player.src=file+s+'.wav';player.play()}
+ full.onclick=()=>play('');if(part)part.onclick=()=>play('-unit')
+ player.onplay=()=>document.querySelectorAll('audio').forEach(a=>{if(a!==player)a.pause()})
+ }
+ panel.onchange=()=>show();show()
+})
+</script></html>

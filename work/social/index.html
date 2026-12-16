@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Orca Lab · Who called next?</title>
+<style>
+*{box-sizing:border-box}body{background:#071c27;color:#e5f2f2;font:16px/1.5 system-ui;max-width:1130px;margin:auto;padding:4vw}a,b,small{color:#85e4cd}h1{font-size:clamp(40px,6vw,78px);letter-spacing:-.06em;margin:.25em 0;line-height:1.05}h2{margin:1em 0 .45em}p{max-width:84ch}section{border-top:1px solid #31505c;margin-top:25px;padding-top:18px}select,button{background:#103442;border:1px solid #508091;border-radius:6px;color:inherit;padding:10px;font:inherit;cursor:pointer;max-width:100%}button:hover,button[aria-pressed=true]{background:#80dfc5;color:#08222d}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.flex{display:grid;grid-template-columns:1fr 1.2fr;gap:22px}img,svg,audio{width:100%;display:block}audio{margin:12px 0}svg{background:#05161f;border-radius:8px}svg circle{cursor:pointer}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,th{border-bottom:1px solid #31505c;text-align:right;padding:8px 3px}th:first-child,td:first-child{text-align:left}em{color:#fec575;font-style:normal}.scroll{overflow:auto}#point{color:#b8d5de;min-height:70px}#layer{margin-top:9px}#evt{max-width:100%} @media(max-width:730px){.flex{display:block}table{font-size:13px}}
+</style>
+<a href="../index.html">← Orca Lab</a>　<small>NORWAY　/　FOUR DRIFTING BUOYS　/　DEVELOPMENT</small>
+<h1>Who called next?</h1>
+<p id=lead></p>
+<div class=scroll><table><thead><tr><th>UTC date</th><th>Located seconds</th><th>HB flagged</th><th>Uncertain</th><th>Review</th><th>Shifted</th></tr></thead><tbody id=summary></tbody></table></div>
+<p>Field teams reported orca calls in all five deployments. A point is a sound estimate in one second. Multiple points can come from one call. The species screen prioritizes clips for review. It cannot establish the caller.</p>
+<section><h2>December 24 · the only repeated source below the humpback cutoff</h2><div class=row id=dec><button data-name="58-0-756">09:59:24 UTC</button><button data-name="58-0-759">09:59:27 UTC</button><button data-name="58-0-763">09:59:31 UTC</button></div><p>These three detections linked even with the stricter speed limit. Their Pacific shape scores were all below 0.20. The source remains unidentified.</p></section>
+<section><h2>Three switches to inspect</h2><p>Choose either time to hear that second. These are all the switches before species screening. Intervening audio is omitted. Positions are estimates, and a short gap alone does not establish a reply.</p>
+<div class=scroll><table><thead><tr><th>Date</th><th>First UTC</th><th>Next UTC</th><th>Separation</th><th>Delay check</th><th>HB flag</th></tr></thead><tbody id=pairs></tbody></table></div>
+<small>A delay check passes when two disjoint receiver pairs change too much for one source under the movement assumptions. HB means a possible humpback in either scene.</small></section>
+<section><h2>January 8 · three recurring directions</h2>
+<p>All three switches above have at least one humpback flag. The array alternated between directions near 329°, 147° and 119°. Each mark is one retained second in the three source sequences involved in the two switches. Select a mark to inspect it. Missing seconds could contain undetected sounds.</p>
+<svg id=sequence viewBox="0 0 920 198" aria-label="January 8 source sequences by UTC second"></svg>
+<p><small>09:50:36 to 09:51:36 UTC · full unscreened tracks · no interpolation</small></p></section>
+<section id=listen>
+<div class=row><select id=day aria-label=Deployment></select><select id=scope aria-label=Filter><option value=all>All locations</option><option value=unflagged>No humpback flag</option><option value=candidate>Review clips</option><option value=flagged>Humpback flag</option></select><button id=prev>← Earlier</button><button id=next>Later →</button></div>
+<p id=point></p>
+<div class=flex id=panel><div><svg id=map viewBox="0 0 420 350" aria-label="Locations within this recording"></svg><small>Grid coordinates in metres · +Y up · crosses show buoys at the selected second. Circle outlines show sensitivity to depth and sound speed.</small></div>
+<div><select id=evt aria-label="Select a second"></select><div id=layer class=row><button data-l=0>Buoy A</button><button data-l=1>Aligned estimate</button><button data-l=2>Residual</button></div>
+<audio id=audio controls></audio><img id=spec alt="Spectrogram of selected layer"><small id=caption></small><p id=details></p></div></div>
+<p><b>● Review</b>　<em>● Humpback flag</em>　<span style="color:#87abcc">● Uncertain</span>　◯ Selected</p>
+<small>Review means the median Pacific shape score reached 0.8 without a humpback flag. The shape model also responds to scrambled calls. The temporal score tests structure and can be high for other species. Neither score is a species probability. Each layer uses the same gain within a clip. The estimated source may contain overlapping sounds. The residual includes anything different from the estimate on buoy A.</small>
+</section>
+<section><h2>Do sources take turns?</h2>
+<div class=scroll><table><thead><tr><th>Screen</th><th>Established tracks</th><th>Switches</th><th>Close pairs</th><th>Shuffled mean</th></tr></thead><tbody id=counts></tbody></table></div>
+<p id=answer></p><p>Tracks require three separate visits. A switch joins consecutive runs at two previously established, separated positions within five seconds. The timing check counts all nearby ordered pairs of established visits in the same minute and compares them with 500 random time shifts per source. In a two-source crossing simulation with 20 m position noise, 88 of 189 established tracks mixed both identities. A switch cannot show who heard whom or whether one call prompted another.</p></section>
+<section><h2>Where the separator breaks</h2><p>With simple delays at equal signal and background levels, the median signal-to-distortion ratio improved by 6.1 dB on 121 injected Pacific calls. With unequal gains and simulated echoes the median change at the same level was near zero. At −12 dB, only 36 of 121 sets of delays were accurate within 2 ms. Field performance remains unknown.</p>
+<p><a href="report.md">Methods and limitations</a>　<a href="audit.zip">Code and tables</a>　<a href="events.csv">All detections</a>　<a href="WhaleSonic125.ipynb">Colab notebook</a></p>
+<small>Derived audio and positions from <a href="https://doi.org/10.3929/ethz-b-000722140">WhaleSonic, Rychen et al.</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small></section>
+<script src="data.js"></script><script>
+const $=s=>document.getElementById(s),day=$('day'),scope=$('scope'),evt=$('evt'),audio=$('audio'),map=$('map'),colors={candidate:'#85e4cd',flagged:'#fec575',uncertain:'#87abcc'}
+function table(id,arr){$(id).innerHTML=arr.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}
+table('summary',D.summary);table('counts',D.counts);$('lead').textContent=D.lead;$('answer').textContent=D.answer
+for(let [id,date] of Object.entries(D.dates))day.add(new Option(date,id))
+let rows=[],i=0,l=0
+function play(auto=false){let r=rows[i],path='clips/'+r.name+'-'+l;audio.src=path+'.wav';$('spec').src=path+'.jpg';$('caption').textContent='10 kHz to 0 · '+r.duration.toFixed(3)+' s common interval';document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===l));if(auto)audio.play()}
+function choose(j){
+ i=(j+rows.length)%rows.length;evt.selectedIndex=i;let r=rows[i];play()
+ $('point').textContent=r.utc+' UTC · '+rows.length+' retained seconds · '+r.label+' · '+(r.tracktext[scope.value]||r.tracktext.all)
+ $('details').textContent='Humpback score '+r.hb.toFixed(3)+' · Call shape '+r.shape_score.toFixed(3)+' · Timing error '+r.rms.toFixed(2)+' ms · Position sensitivity '+Math.round(r.uncertainty)+' m · Timing matches out of six pairs in low / high bands '+r.low+' / '+r.high+' · Temporal score '+r.temporal.toFixed(2)
+ const points=rows.map(p=>[p.x,p.y]).concat(r.buoys),bounds=k=>[Math.min(...points.map(p=>p[k])),Math.max(...points.map(p=>p[k]))], [a,b]=bounds(0),[c,d]=bounds(1),s=Math.min(380/(b-a||1),300/(d-c||1)),x=v=>210+(v-(a+b)/2)*s,y=v=>170-(v-(c+d)/2)*s
+ let unit=[10,25,50,100,200,500,1000].filter(n=>s*n<120).pop()||10
+ map.innerHTML='<path stroke="#afc6cb" d="M15 325h'+s*unit+'"/><text x="15" y="343" fill="#afc6cb">'+unit+' m</text>'+r.buoys.map(([u,v])=>'<path stroke="white" d="M'+(x(u)-5)+' '+y(v)+'h10m-5 -5v10"/>').join('')+rows.map((p,k)=>'<circle data-k="'+k+'" cx="'+x(p.x)+'" cy="'+y(p.y)+'" r="4" opacity=".75" fill="'+colors[p.status]+'"><title>'+p.utc+'</title></circle>').join('')+'<g fill="none" stroke="white" pointer-events="none"><circle cx="'+x(r.x)+'" cy="'+y(r.y)+'" r="8"/><circle stroke-dasharray="3 3" cx="'+x(r.x)+'" cy="'+y(r.y)+'" r="'+s*r.uncertainty+'"/></g>'
+}
+function show(){audio.pause();rows=D.events.filter(r=>r.id==day.value&&(scope.value==='all'||scope.value===r.status||scope.value==='unflagged'&&r.status!=='flagged'));evt.replaceChildren();$('panel').style.display=rows.length?'':'none';$('next').disabled=$('prev').disabled=!rows.length;if(!rows.length){$('point').textContent='No retained seconds under this filter.';return}rows.forEach((r,j)=>evt.add(new Option(r.utc.slice(11)+' · '+r.label,j)));choose(Math.max(0,rows.findIndex(r=>r.status==='candidate')))}
+map.onclick=e=>{if(e.target.dataset.k!==undefined)choose(+e.target.dataset.k)};day.onchange=scope.onchange=show;evt.onchange=()=>choose(evt.selectedIndex);$('prev').onclick=()=>choose(i-1);$('next').onclick=()=>choose(i+1);document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{l=+b.dataset.l;play(true)})
+const pick=(name,mode='all')=>{const r=D.events.find(e=>e.name===name);scope.value=mode;day.value=String(r.id);show();choose(rows.findIndex(x=>x.name===name));$('listen').scrollIntoView({block:'center'});play(true)}
+function jump(name){return '<button data-name="'+name+'">'+D.events.find(v=>v.name===name).utc.slice(11)+'</button>'}
+table('pairs',D.pairs.map(p=>[D.dates[p.id],jump(p.first),jump(p.second),Math.round(p.distance)+' m',p.distinct?'Pass':'Unresolved',p.hb>=.1?'Flagged':'Below cutoff']))
+$('pairs').onclick=e=>{if(e.target.dataset.name)pick(e.target.dataset.name)}
+$('dec').onclick=e=>{if(e.target.dataset.name)pick(e.target.dataset.name,'unflagged')}
+const lines=D.pairs.filter(p=>p.id===84).flatMap(p=>[p.first,p.second]).map(n=>D.events.find(r=>r.name===n).tracktext.all.split(' ·')[0])
+const tracks=[...new Set(lines)]
+let svg=''
+for(let j=0;j<3;j++){
+ const y=28+52*j,src=tracks[j]
+ svg+='<text x="8" y="'+(y+5)+'" fill="#c8e3e6">'+[329,147,119][j]+'°</text><path d="M80 '+y+'h810" stroke="#385560"/>'
+ for(let r of D.events.filter(r=>r.id===84&&r.t>=1069&&r.t<=1129&&r.tracktext.all.split(' ·')[0]===src)){
+  svg+='<circle data-name="'+r.name+'" cx="'+(80+(r.t-1069)*13.5)+'" cy="'+y+'" r="6" stroke="'+(lines.includes(src)&&D.pairs.some(p=>p.first===r.name||p.second===r.name)?'white':'none')+'" fill="'+colors[r.status]+'"><title>'+r.utc+' · '+r.label+'</title></circle>'
+ }
+}
+for(let k=0;k<=60;k+=10)svg+='<text x="'+(80+k*13.5)+'" y="180" fill="#c8e3e6" text-anchor="middle">+'+k+'s</text>'
+$('sequence').innerHTML=svg;$('sequence').onclick=$('pairs').onclick
+day.value=D.start;show()
+</script></html>

@@ -1,0 +1,27 @@
+    tone  hit
+id           
+3     12   11
+9      0    0
+12     4    4
+23     0    0
+31     0    0
+65    11   10
+85    46   45
+HB 127 shared 2
+Threshold, rotation 0.5 0 events 43 after opposite 1 opportunities 180 positive days 1
+{'loss_own': 0.0102615, 'loss_opposite': 0.0102623, 'loss_adjacent': 0.0102608, 'loss_lead': 0.0102622, 'gain': -8e-07}
+    loss_own  loss_opposite  loss_adjacent  loss_lead      gain  onsets  opportunities  coincidences
+id                                                                                                  
+3   0.011657       0.011656       0.011656   0.011656  0.000001       7             30             0
+9   0.000187       0.000192       0.000183   0.000193 -0.000005       0              0             0
+12  0.004972       0.004972       0.004972   0.004972 -0.000000       3             11             0
+23  0.000027       0.000027       0.000027   0.000027 -0.000000       0              0             0
+31  0.000045       0.000045       0.000044   0.000045 -0.000000       0              0             0
+65  0.013284       0.013285       0.013284   0.013286 -0.000001       8             34             1
+85  0.041658       0.041659       0.041659   0.041657 -0.000000      25            105             0
+Threshold, rotation 0.1 0 events 34 after opposite 0 opportunities 142 positive days 4
+{'loss_own': 0.0082529, 'loss_opposite': 0.0082539, 'loss_adjacent': 0.0082529, 'loss_lead': 0.008254, 'gain': -1e-06}
+Threshold, rotation 0.5 45 events 41 after opposite 1 opportunities 169 positive days 2
+{'loss_own': 0.0096533, 'loss_opposite': 0.0096534, 'loss_adjacent': 0.009653, 'loss_lead': 0.0096532, 'gain': -2e-07}
+Threshold, rotation 1.01 0 events 44 after opposite 1 opportunities 185 positive days 4
+{'loss_own': 0.0104952, 'loss_opposite': 0.0104952, 'loss_adjacent': 0.0104942, 'loss_lead': 0.010495, 'gain': 0.0}

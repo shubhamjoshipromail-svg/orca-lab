@@ -1,0 +1,7 @@
+# S01 transfer test
+
+Development used Boundary Pass (BP). Roberts Bank (RB) dates and label counts were inspected for feasibility and audio files were acquired. No RB features, plots or scores were inspected before this plan. Use every high-confidence S01 annotation from these two source tables. Treat calendar date as an encounter proxy, with one vote per date. This does not guarantee independent animals.
+
+Measure the strongest spectral ridge relative to its band median, in dB, for 400–1100 Hz and 1800–4100 Hz. Contrast the median of 75–95% of the marked duration to 25–55%. Primary statistic is the change in low minus high prominence, positive if low becomes relatively more prominent. BP suggested an upper ridge fading near the end. Require a positive median on all five RB dates, a negative high-band change on all five and positive median contrast with each 80 ms time perturbation on all five. Report failures. Compare other available types descriptively. This is a within-call temporal prediction, not evidence of two subtypes, phonemic contrast, or meaning.
+
+Benchmark nearest catalog type using one centered 1.28 s crop with reflection padding, 122 SFU references. No fine tuning. Report top one and mean recall by type on supported labels. Compare Perch 2, ESP-AVES2 Bio EfficientNet-B0 and a local ORCA-FEATURE fit of the published encoder/decoder (five passes on 1712 earlier windows). Keep all models and preprocessing fixed across sites. Models are not used to select S01 calls.
