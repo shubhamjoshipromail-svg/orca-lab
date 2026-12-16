@@ -2,8 +2,6 @@
 from pathlib import Path
 import ast, csv, json, zipfile
 from collections import Counter
-from html.parser import HTMLParser
-from urllib.parse import urlparse,unquote
 
 root=Path(__file__).resolve().parents[1]
 lab=root/'outputs/OrcaLab'

@@ -2,6 +2,8 @@
 
 Can the sound of a killer whale call help predict what happens next? This open research project connects field audio, call annotations, animal-borne tags and synchronized hydrophones. It includes listening tools, model comparisons, failed tests and the code behind the figures.
 
+[![Research checks](https://github.com/shubhamjoshipromail-svg/orca-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/shubhamjoshipromail-svg/orca-lab/actions/workflows/checks.yml)
+
 **Current result.** We can follow recurring sound sources in northern Norway. We have not identified individual orcas or established that one whale replied to another.
 
 ## Listen to the evidence

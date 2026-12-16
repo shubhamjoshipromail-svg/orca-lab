@@ -1,6 +1,6 @@
 """Download selected immutable Orca Lab bundles and verify before extraction."""
 from pathlib import Path
-import argparse, hashlib, json, shutil, urllib.request, zipfile, csv, base64, time
+import argparse, hashlib, json, shutil, urllib.request, zipfile, csv, base64, time, re
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASE = 'https://github.com/shubhamjoshipromail-svg/orca-lab/releases/download/v1.0.0/'
@@ -75,7 +75,7 @@ if __name__=='__main__':
     # The historical four-buoy run reused some files from the earlier tracks study.
     if (ROOT/'work/fjord/17A.npz').exists():
         for p in (ROOT/'work/tracks').glob('[0-9]*.npz*'):
-            if p.name[:-4].removesuffix('.npz')[-1:] not in 'ABCD' or p.name.split('.')[0][:-1] not in {'3','9','12','23','31','65','85'}:
+            if not re.fullmatch(r'(3|9|12|23|31|65|85)[ABCD]\.npz(?:\.npy)?',p.name):
                 continue
             target=ROOT/'work/fjord'/p.name
             if not target.exists():
