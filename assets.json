@@ -46,5 +46,11 @@
     "sha256": "370071ce3c5480a43014b7345a0bd3ae188f4974f1971151bed9d10323109be4",
     "bytes": 100753158,
     "files": 7
+  },
+  {
+    "file": "models.zip",
+    "bytes": 221943613,
+    "sha256": "420d2c2dfac7ec4812ba456df6e06c357db9723a811cb2852d42e41698e394ff",
+    "files": 2
   }
 ]

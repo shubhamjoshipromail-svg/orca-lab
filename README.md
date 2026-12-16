@@ -19,6 +19,10 @@ Open [the Norway explorer](http://127.0.0.1:8000/social/). Start with January 8 
 
 For the [full listening explorer](http://127.0.0.1:8000/), fetch `pacific` and `tags` in addition to `norway`. Large files live in the [v1.0.0 release](https://github.com/shubhamjoshipromail-svg/orca-lab/releases/tag/v1.0.0). See [data and reproduction](REPRODUCE.md) for individual bundles, original data and model dependencies.
 
+![Spectrogram of the aligned January 8 estimate](docs/january-8.jpg)
+
+*January 8, 2024 at 09:50:57 UTC. An aligned estimate from four buoys. The surrounding scene triggered a humpback flag. Derived from Rychen et al., WhaleSonic, CC BY 4.0.*
+
 ## Research map
 
 | Question | Evidence |
