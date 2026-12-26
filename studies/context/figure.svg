@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="570" viewBox="0 0 900 570"><rect width="900" height="570" fill="#f5f8fa"/>
+<text x="25" y="37" fill="#132f41" font-family="Arial,sans-serif" font-weight="700" font-size="26">Which call matches across recording sites?</text>
+<text x="25" y="68" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="16">Weighted success (%)   /   Dark tick marks 50%   /   Each column asks a different question</text>
+<text x="245" y="112" fill="#132f41" font-family="Arial,sans-serif" font-weight="700" font-size="17">Conflicting context</text>
+<text x="465" y="112" fill="#132f41" font-family="Arial,sans-serif" font-weight="700" font-size="17">Common gallery</text>
+<text x="685" y="112" fill="#132f41" font-family="Arial,sans-serif" font-weight="700" font-size="17">Joint assignment</text>
+<text x="25" y="148" fill="#132f41" font-family="Arial,sans-serif" font-weight="700" font-size="18">S01 vs S04    /    20 recordings</text>
+<text x="25" y="188" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="16">Duration alone</text>
+<rect x="245" y="173" width="140" height="16" fill="#dfe7eb"/><rect x="245" y="173" width="108.02222228000001" height="16" fill="#ac5b22"/><path d="M315 170v22" stroke="#152c40" stroke-width="2"/>
+<text x="393" y="188" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">77.2</text>
+<rect x="465" y="173" width="140" height="16" fill="#dfe7eb"/><rect x="465" y="173" width="112.23333338" height="16" fill="#ac5b22"/><path d="M535 170v22" stroke="#152c40" stroke-width="2"/>
+<text x="613" y="188" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">80.2</text>
+<rect x="685" y="173" width="140" height="16" fill="#dfe7eb"/><rect x="685" y="173" width="134.31111106" height="16" fill="#ac5b22"/><path d="M755 170v22" stroke="#152c40" stroke-width="2"/>
+<text x="833" y="188" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">95.9</text>
+<text x="25" y="228" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="16">Perch 2</text>
+<rect x="245" y="213" width="140" height="16" fill="#dfe7eb"/><rect x="245" y="213" width="51.788888899999996" height="16" fill="#007b78"/><path d="M315 210v22" stroke="#152c40" stroke-width="2"/>
+<text x="393" y="228" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">37.0</text>
+<rect x="465" y="213" width="140" height="16" fill="#dfe7eb"/><rect x="465" y="213" width="93.36666668000001" height="16" fill="#007b78"/><path d="M535 210v22" stroke="#152c40" stroke-width="2"/>
+<text x="613" y="228" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">66.7</text>
+<rect x="685" y="213" width="140" height="16" fill="#dfe7eb"/><rect x="685" y="213" width="102.53333328" height="16" fill="#007b78"/><path d="M755 210v22" stroke="#152c40" stroke-width="2"/>
+<text x="833" y="228" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">73.2</text>
+<text x="25" y="268" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="16">Perch 2 · middle 400 ms</text>
+<rect x="245" y="253" width="140" height="16" fill="#dfe7eb"/><rect x="245" y="253" width="44.755555555555546" height="16" fill="#007b78"/><path d="M315 250v22" stroke="#152c40" stroke-width="2"/>
+<text x="393" y="268" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">32.0</text>
+<rect x="465" y="253" width="140" height="16" fill="#dfe7eb"/><rect x="465" y="253" width="79.53333333333333" height="16" fill="#007b78"/><path d="M535 250v22" stroke="#152c40" stroke-width="2"/>
+<text x="613" y="268" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">56.8</text>
+<rect x="685" y="253" width="140" height="16" fill="#dfe7eb"/><rect x="685" y="253" width="91.86666666666666" height="16" fill="#007b78"/><path d="M755 250v22" stroke="#152c40" stroke-width="2"/>
+<text x="833" y="268" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">65.6</text>
+<text x="25" y="308" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="16">AVES2 B0</text>
+<rect x="245" y="293" width="140" height="16" fill="#dfe7eb"/><rect x="245" y="293" width="29.16666662" height="16" fill="#007b78"/><path d="M315 290v22" stroke="#152c40" stroke-width="2"/>
+<text x="393" y="308" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">20.8</text>
+<rect x="465" y="293" width="140" height="16" fill="#dfe7eb"/><rect x="465" y="293" width="81.55555562" height="16" fill="#007b78"/><path d="M535 290v22" stroke="#152c40" stroke-width="2"/>
+<text x="613" y="308" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">58.3</text>
+<rect x="685" y="293" width="140" height="16" fill="#dfe7eb"/><rect x="685" y="293" width="94.17777782" height="16" fill="#007b78"/><path d="M755 290v22" stroke="#152c40" stroke-width="2"/>
+<text x="833" y="308" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">67.3</text>
+<text x="25" y="348" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="16">Local ORCA-FEATURE</text>
+<rect x="245" y="333" width="140" height="16" fill="#dfe7eb"/><rect x="245" y="333" width="46.144444500000006" height="16" fill="#007b78"/><path d="M315 330v22" stroke="#152c40" stroke-width="2"/>
+<text x="393" y="348" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">33.0</text>
+<rect x="465" y="333" width="140" height="16" fill="#dfe7eb"/><rect x="465" y="333" width="65.23333334" height="16" fill="#007b78"/><path d="M535 330v22" stroke="#152c40" stroke-width="2"/>
+<text x="613" y="348" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">46.6</text>
+<rect x="685" y="333" width="140" height="16" fill="#dfe7eb"/><rect x="685" y="333" width="75.91111108" height="16" fill="#007b78"/><path d="M755 330v22" stroke="#152c40" stroke-width="2"/>
+<text x="833" y="348" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">54.2</text>
+<text x="25" y="389" fill="#132f41" font-family="Arial,sans-serif" font-weight="700" font-size="18">26 other call-type pairs    /    41 recordings</text>
+<text x="25" y="429" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="16">Duration alone</text>
+<rect x="245" y="414" width="140" height="16" fill="#dfe7eb"/><rect x="245" y="414" width="80.97271140000001" height="16" fill="#ac5b22"/><path d="M315 411v22" stroke="#152c40" stroke-width="2"/>
+<text x="393" y="429" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">57.8</text>
+<rect x="465" y="414" width="140" height="16" fill="#dfe7eb"/><rect x="465" y="414" width="67.3497594" height="16" fill="#ac5b22"/><path d="M535 411v22" stroke="#152c40" stroke-width="2"/>
+<text x="613" y="429" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">48.1</text>
+<rect x="685" y="414" width="140" height="16" fill="#dfe7eb"/><rect x="685" y="414" width="75.3341344" height="16" fill="#ac5b22"/><path d="M755 411v22" stroke="#152c40" stroke-width="2"/>
+<text x="833" y="429" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">53.8</text>
+<text x="25" y="469" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="16">Perch 2 · middle 400 ms</text>
+<rect x="245" y="454" width="140" height="16" fill="#dfe7eb"/><rect x="245" y="454" width="43.986824" height="16" fill="#007b78"/><path d="M315 451v22" stroke="#152c40" stroke-width="2"/>
+<text x="393" y="469" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">31.4</text>
+<rect x="465" y="454" width="140" height="16" fill="#dfe7eb"/><rect x="465" y="454" width="76.0545758" height="16" fill="#007b78"/><path d="M535 451v22" stroke="#152c40" stroke-width="2"/>
+<text x="613" y="469" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">54.3</text>
+<rect x="685" y="454" width="140" height="16" fill="#dfe7eb"/><rect x="685" y="454" width="92.0071222" height="16" fill="#007b78"/><path d="M755 451v22" stroke="#152c40" stroke-width="2"/>
+<text x="833" y="469" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">65.7</text>
+<text x="25" y="509" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="16">Perch 2 · prior 400 ms</text>
+<rect x="245" y="494" width="140" height="16" fill="#dfe7eb"/><rect x="245" y="494" width="19.045584599999998" height="16" fill="#768793"/><path d="M315 491v22" stroke="#152c40" stroke-width="2"/>
+<text x="393" y="509" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">13.6</text>
+<rect x="465" y="494" width="140" height="16" fill="#dfe7eb"/><rect x="465" y="494" width="72.6580302" height="16" fill="#768793"/><path d="M535 491v22" stroke="#152c40" stroke-width="2"/>
+<text x="613" y="509" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">51.9</text>
+<rect x="685" y="494" width="140" height="16" fill="#dfe7eb"/><rect x="685" y="494" width="73.481303" height="16" fill="#768793"/><path d="M755 491v22" stroke="#152c40" stroke-width="2"/>
+<text x="833" y="509" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">52.5</text>
+<text x="25" y="549" fill="#132f41" font-family="Arial,sans-serif" font-weight="400" font-size="15">Recordings and calls recur across comparisons. Results describe these samples only.</text>
+</svg>

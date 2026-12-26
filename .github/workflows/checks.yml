@@ -16,3 +16,4 @@ jobs:
       - run: python tools/verify.py
       - run: python -m pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3'
       - run: python tools/replay.py
+      - run: cd studies/context && python check.py
