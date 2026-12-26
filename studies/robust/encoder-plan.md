@@ -1,0 +1,5 @@
+# Development follow-up after the gate
+
+Use the same folds and endpoints. Encode each annotated waveform as 64 frequency bands by 64 relative time steps, with a per-band temporal median removed and clipping. Supply no explicit length to the encoder. Train a supervised CNN with random interpolated time warps and added colored noise for 12 epochs per site split at seeds 71, 72 and 73. Use class-balanced batches, no early stopping. Fit the same logistic probe to unit-normalized penultimate features as in gate.py. Report each seed and mean-probability ensemble. Include a flattened 16 by 16 pooled spectrogram probe to measure the contribution of learned features. Compare representations with and without explicit duration. Lower mean balanced Brier loss than Perch at each site would justify escalating. Absence of explicit length does not prove invariance.
+
+Stress test frozen probes on independent synthetic pink noise added at 0 dB relative to whole annotated waveform RMS before preprocessing. Use a deterministic noise draw per call. Compare the same degraded samples for Perch and our inputs. No real background separation or independent encounters are implied.
