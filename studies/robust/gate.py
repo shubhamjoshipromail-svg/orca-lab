@@ -42,5 +42,5 @@ for site in sorted(d.site.unique()):
 s=pd.DataFrame(rows,columns='site model calls dates brier matched_dates pairs rank'.split())
 print(s.round(5).to_string(index=False))
 print(s.groupby('model')[['brier','rank']].mean().round(5))
-s.to_csv('gate.csv',index=False,float_format='%.8f')
-d[['id','site','date','label','length','perch','both']].to_csv('predictions.csv',index=False,float_format='%.8f')
+s.to_csv('gate.csv',index=False,float_format='%.16g')
+d[['id','site','date','label','length','perch','both']].to_csv('predictions.csv',index=False,float_format='%.16g')

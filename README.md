@@ -6,6 +6,8 @@ Can the sound of a killer whale call help predict what happens next? This open r
 
 **Current result.** We can follow recurring sound sources in northern Norway. We have not identified individual orcas or established that one whale replied to another.
 
+**[How much does call shape add beyond duration?](studies/robust/)** We tested 605 annotated calls across three sites. Our encoder won on average and failed the all-sites test. The study includes all nine checkpoints, noise controls and a literature review.
+
 **[Research note on recording context and call duration](studies/context/)** · Across three sites, annotation length alone matched S01 and S04 pairs better than three audio encoders. The study includes a fixed-length follow-up and 26 additional call-type comparisons.
 
 ## Listen to the evidence

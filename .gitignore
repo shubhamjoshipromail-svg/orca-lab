@@ -20,3 +20,4 @@ __pycache__/
 *.hdf5
 work/social/FjordSignals.zip
 downloads/
+*.pcm

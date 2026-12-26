@@ -17,3 +17,4 @@ jobs:
       - run: python -m pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3'
       - run: python tools/replay.py
       - run: cd studies/context && python check.py
+      - run: cd studies/robust && python replay.py && git diff --exit-code -- scores.csv
