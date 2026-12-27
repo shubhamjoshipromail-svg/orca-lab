@@ -45,6 +45,7 @@ def retrieval(v):
             a,b,c=[predict(v[k+s][g.index]) for s in ('','BP','LK')]
             r[k]=(a==y).mean(1)
             r[k+'_flip']=(b!=c).mean(1)
+            r[k+'_from_original']=.5*((b!=a).mean(1)+(c!=a).mean(1))
             r[k+'_both']=((b==y)&(c==y)).mean(1)
             r[k+'_mix']=.5*((b==y).mean(1)+(c==y).mean(1))
         results.append(r)
@@ -69,13 +70,17 @@ def probe(x,y,tr,te,w):
 def probes(v,g):
     g=g.reset_index()
     ids=g['index'].to_numpy()
-    w=weights(g)
+    def train_weights(tr):
+        w=np.zeros(len(g))
+        w[tr]=weights(g.loc[tr])
+        return w
     x=unit(v['field'][ids].astype(float))
     y=np.where(g.site=='EP',1.,-1.)
     r=np.zeros((len(g),2))
     for day in g.date.unique():
         te=(g.date==day).to_numpy()
-        r[te]=probe(x,y,~te,te,w)
+        assert g.site[~te].nunique()==2
+        r[te]=probe(x,y,~te,te,train_weights(~te))
     out=pd.DataFrame(r,columns=['site16','site_full'],index=ids)
     # Both backgrounds of a query are entirely in or out. For a held pair, exclude
     # all training pairs sharing the foreground day OR either of the two donor days.
@@ -84,12 +89,13 @@ def probes(v,g):
     target=np.repeat([1.,-1.],n)
     days=g[['date']].copy()
     for k in ['BP','LK']:days[k]=d.loc[g[k],'date'].to_numpy()
+    days=days.astype('int64')
     r=np.zeros((n,2))
     for key,indices in days.groupby(['date','BP','LK']).groups.items():
         tr=~days.isin(list(key)).any(axis=1).to_numpy()
-        assert tr.sum()>=2
+        assert tr.sum()>=2 and set(days[tr].values.ravel()).isdisjoint(key)
         te=days.index.isin(indices)
-        pred=probe(z,target,np.tile(tr,2),np.tile(te,2),np.tile(w,2))
+        pred=probe(z,target,np.tile(tr,2),np.tile(te,2),np.tile(train_weights(tr),2))
         r[te]=pred.reshape(2,-1,2).mean(0)
     out[['donor16','donor_full']]=r
     return out
@@ -103,6 +109,7 @@ if __name__=='__main__':
         if name in ['perch','shape']:
             old=pd.read_csv(base/'per_query.csv').query('model==@name').set_index('row').loc[q.row]
             for k in ref.columns:
+                if k.endswith('_from_original'):continue
                 assert np.allclose(old['donor_mean' if k=='donor_only' else 'field_mean' if k=='field_mix' else 'proxy_mean' if k=='proxy_mix' else k],ref[k])
         for sample,g in [('all',q),('supported',q[q.current.isin(subset)])]:
             r=g[['row','site','date','current']].join(ref).join(probes(v,g))

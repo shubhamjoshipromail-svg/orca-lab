@@ -11,3 +11,7 @@ This is an extension of the published background experiment. Its results for Per
 ## Size control before training
 
 Compare with 191 source files sampled without replacement (the original Orcasound file count), permutation seed 122. Same initial weights, augmentation family, batch size and optimizer steps, sampling windows uniformly with replacement in both runs. Use no evaluation during training. Report actual counts, not a controlled claim about the old corpus. Archive trained and initialization features. Use field accuracy as a secondary endpoint, not a checkpoint selector.
+
+## Pre-scoring review
+
+During training, before scoring, a second review spotted that the first script normalized weights over all dates before removing test rows. The corrected evaluator balances the retained rows inside each fold. Centering and balanced ±1 targets imply zero intercept. Added explicit integer date conversion and assertions for exclusion. We also report the average probability of changing the original prediction after adding either background. Adjacent dates can still share animals. Original-site probes are descriptive and do not imply a blinded encounter split.
