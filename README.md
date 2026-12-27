@@ -1,5 +1,7 @@
 # Orca Lab
 
+[Self-supervised orca benchmark](studies/ssl2/) compares 948 training files with a smaller control, Perch, AVES2 and dynamic time warping.
+
 Can the sound of a killer whale call help predict what happens next? This open research project connects field audio, call annotations, animal-borne tags and synchronized hydrophones. It includes listening tools, model comparisons, failed tests and the code behind the figures.
 
 [![Research checks](https://github.com/shubhamjoshipromail-svg/orca-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/shubhamjoshipromail-svg/orca-lab/actions/workflows/checks.yml)

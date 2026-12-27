@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 610" width="1040" height="610"><rect width="1040" height="610" fill="#f4f8f9"/>
+<text x="30" y="44" font-size="28" font-family="Arial,sans-serif" font-weight="700" fill="#163346">What can an encoder reveal about a recording?</text>
+<text x="30" y="75" font-size="17" font-family="Arial,sans-serif" font-weight="400" fill="#163346">Same 240 calls   /   Seven choices per query   /   Percentage scores balanced by date, class and site</text>
+<text x="220" y="123" font-size="19" font-family="Arial,sans-serif" font-weight="700" fill="#163346">Site decoding</text>
+<text x="510" y="123" font-size="19" font-family="Arial,sans-serif" font-weight="700" fill="#163346">Call retrieval</text>
+<text x="805" y="123" font-size="19" font-family="Arial,sans-serif" font-weight="700" fill="#163346">Label changes</text>
+<circle cx="222.00" cy="151" r="6" fill="#00756f"/>
+<text x="234" y="156" font-size="15" font-family="Arial,sans-serif" font-weight="400" fill="#163346">Original</text>
+<circle cx="335.00" cy="151" r="6" fill="#be5319"/>
+<text x="347" y="156" font-size="15" font-family="Arial,sans-serif" font-weight="400" fill="#163346">Added</text>
+<circle cx="512.00" cy="151" r="6" fill="#00756f"/>
+<text x="524" y="156" font-size="15" font-family="Arial,sans-serif" font-weight="400" fill="#163346">Original</text>
+<circle cx="627.00" cy="151" r="6" fill="#be5319"/>
+<text x="639" y="156" font-size="15" font-family="Arial,sans-serif" font-weight="400" fill="#163346">Both</text>
+<circle cx="807.00" cy="151" r="6" fill="#be5319"/>
+<text x="819" y="156" font-size="15" font-family="Arial,sans-serif" font-weight="400" fill="#163346">After swap</text>
+<text x="28" y="205" font-size="18" font-family="Arial,sans-serif" font-weight="700" fill="#163346">SSL · full pool</text>
+<path d="M215 200H370" stroke="#bdcfd6" stroke-width="2"/>
+<path d="M292.5 190v20" stroke="#788995" stroke-dasharray="2 2"/>
+<circle cx="297.57" cy="193" r="6" fill="#00756f"/>
+<text x="382" y="198" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">53.3</text>
+<circle cx="298.36" cy="207" r="6" fill="#be5319"/>
+<text x="382" y="212" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">53.8</text>
+<path d="M507 200H662" stroke="#bdcfd6" stroke-width="2"/>
+<circle cx="585.00" cy="193" r="6" fill="#00756f"/>
+<text x="674" y="198" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">27.7</text>
+<circle cx="539.94" cy="207" r="6" fill="#be5319"/>
+<text x="674" y="212" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">11.7</text>
+<path d="M800 200H955" stroke="#bdcfd6" stroke-width="2"/>
+<circle cx="875.79" cy="200" r="6" fill="#be5319"/>
+<text x="967" y="205" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">48.9</text>
+<text x="28" y="259" font-size="18" font-family="Arial,sans-serif" font-weight="400" fill="#163346">SSL · 191 files</text>
+<path d="M215 254H370" stroke="#bdcfd6" stroke-width="2"/>
+<path d="M292.5 244v20" stroke="#788995" stroke-dasharray="2 2"/>
+<circle cx="296.57" cy="247" r="6" fill="#00756f"/>
+<text x="382" y="252" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">52.6</text>
+<circle cx="295.16" cy="261" r="6" fill="#be5319"/>
+<text x="382" y="266" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">51.7</text>
+<path d="M507 254H662" stroke="#bdcfd6" stroke-width="2"/>
+<circle cx="585.05" cy="247" r="6" fill="#00756f"/>
+<text x="674" y="252" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">27.7</text>
+<circle cx="538.86" cy="261" r="6" fill="#be5319"/>
+<text x="674" y="266" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">11.3</text>
+<path d="M800 254H955" stroke="#bdcfd6" stroke-width="2"/>
+<circle cx="875.10" cy="254" r="6" fill="#be5319"/>
+<text x="967" y="259" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">48.5</text>
+<text x="28" y="313" font-size="18" font-family="Arial,sans-serif" font-weight="400" fill="#163346">Random CNN</text>
+<path d="M215 308H370" stroke="#bdcfd6" stroke-width="2"/>
+<path d="M292.5 298v20" stroke="#788995" stroke-dasharray="2 2"/>
+<circle cx="288.42" cy="301" r="6" fill="#00756f"/>
+<text x="382" y="306" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">47.4</text>
+<circle cx="284.96" cy="315" r="6" fill="#be5319"/>
+<text x="382" y="320" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">45.1</text>
+<path d="M507 308H662" stroke="#bdcfd6" stroke-width="2"/>
+<circle cx="547.49" cy="301" r="6" fill="#00756f"/>
+<text x="674" y="306" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">14.4</text>
+<circle cx="519.73" cy="315" r="6" fill="#be5319"/>
+<text x="674" y="320" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">4.5</text>
+<path d="M800 308H955" stroke="#bdcfd6" stroke-width="2"/>
+<circle cx="906.46" cy="308" r="6" fill="#be5319"/>
+<text x="967" y="313" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">68.7</text>
+<text x="28" y="367" font-size="18" font-family="Arial,sans-serif" font-weight="400" fill="#163346">Shape branch</text>
+<path d="M215 362H370" stroke="#bdcfd6" stroke-width="2"/>
+<path d="M292.5 352v20" stroke="#788995" stroke-dasharray="2 2"/>
+<circle cx="318.17" cy="355" r="6" fill="#00756f"/>
+<text x="382" y="360" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">66.6</text>
+<circle cx="273.49" cy="369" r="6" fill="#be5319"/>
+<text x="382" y="374" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">37.7</text>
+<path d="M507 362H662" stroke="#bdcfd6" stroke-width="2"/>
+<circle cx="568.15" cy="355" r="6" fill="#00756f"/>
+<text x="674" y="360" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">21.7</text>
+<circle cx="531.38" cy="369" r="6" fill="#be5319"/>
+<text x="674" y="374" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">8.6</text>
+<path d="M800 362H955" stroke="#bdcfd6" stroke-width="2"/>
+<circle cx="875.72" cy="362" r="6" fill="#be5319"/>
+<text x="967" y="367" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">48.9</text>
+<text x="28" y="421" font-size="18" font-family="Arial,sans-serif" font-weight="400" fill="#163346">Perch 2</text>
+<path d="M215 416H370" stroke="#bdcfd6" stroke-width="2"/>
+<path d="M292.5 406v20" stroke="#788995" stroke-dasharray="2 2"/>
+<circle cx="347.27" cy="409" r="6" fill="#00756f"/>
+<text x="382" y="414" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">85.3</text>
+<circle cx="295.75" cy="423" r="6" fill="#be5319"/>
+<text x="382" y="428" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">52.1</text>
+<path d="M507 416H662" stroke="#bdcfd6" stroke-width="2"/>
+<circle cx="605.67" cy="409" r="6" fill="#00756f"/>
+<text x="674" y="414" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">35.0</text>
+<circle cx="559.50" cy="423" r="6" fill="#be5319"/>
+<text x="674" y="428" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">18.6</text>
+<path d="M800 416H955" stroke="#bdcfd6" stroke-width="2"/>
+<circle cx="857.21" cy="416" r="6" fill="#be5319"/>
+<text x="967" y="421" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">36.9</text>
+<text x="28" y="475" font-size="18" font-family="Arial,sans-serif" font-weight="400" fill="#163346">AVES2 B0</text>
+<path d="M215 470H370" stroke="#bdcfd6" stroke-width="2"/>
+<path d="M292.5 460v20" stroke="#788995" stroke-dasharray="2 2"/>
+<circle cx="327.46" cy="463" r="6" fill="#00756f"/>
+<text x="382" y="468" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">72.6</text>
+<circle cx="308.51" cy="477" r="6" fill="#be5319"/>
+<text x="382" y="482" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">60.3</text>
+<path d="M507 470H662" stroke="#bdcfd6" stroke-width="2"/>
+<circle cx="592.26" cy="463" r="6" fill="#00756f"/>
+<text x="674" y="468" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">30.3</text>
+<circle cx="541.50" cy="477" r="6" fill="#be5319"/>
+<text x="674" y="482" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">12.2</text>
+<path d="M800 470H955" stroke="#bdcfd6" stroke-width="2"/>
+<circle cx="880.25" cy="470" r="6" fill="#be5319"/>
+<text x="967" y="475" font-size="14" font-family="Arial,sans-serif" font-weight="400" fill="#163346">51.8</text>
+<text x="215" y="506" font-size="13" font-family="Arial,sans-serif" font-weight="400" fill="#163346">0</text>
+<text x="355" y="506" font-size="13" font-family="Arial,sans-serif" font-weight="400" fill="#163346">100%</text>
+<text x="507" y="506" font-size="13" font-family="Arial,sans-serif" font-weight="400" fill="#163346">0</text>
+<text x="647" y="506" font-size="13" font-family="Arial,sans-serif" font-weight="400" fill="#163346">55%</text>
+<text x="800" y="506" font-size="13" font-family="Arial,sans-serif" font-weight="400" fill="#163346">0</text>
+<text x="940" y="506" font-size="13" font-family="Arial,sans-serif" font-weight="400" fill="#163346">100%</text>
+<text x="29" y="546" font-size="16" font-family="Arial,sans-serif" font-weight="400" fill="#163346">Original and added site probes predict different sources. The dotted mark indicates 50% chance.</text>
+<text x="29" y="573" font-size="16" font-family="Arial,sans-serif" font-weight="400" fill="#163346">Both counts correct matches under both backgrounds. Fewer label changes can include stable mistakes.</text>
+</svg>

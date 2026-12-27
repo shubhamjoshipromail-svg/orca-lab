@@ -14,9 +14,10 @@ jobs:
         with:
           python-version: '3.11'
       - run: python tools/verify.py
-      - run: python -m pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3'
+      - run: python -m pip install 'numpy>=1.26,<3' 'pandas>=2.2,<3' threadpoolctl
       - run: python tools/replay.py
       - run: cd studies/context && python check.py
       - run: cd studies/robust && python replay.py && git diff --exit-code -- scores.csv
       - run: cd studies/factors && python verify.py
       - run: cd studies/swaps && python verify.py
+      - run: cd studies/ssl2 && python checks.py

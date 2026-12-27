@@ -1,0 +1,6 @@
+left,right,calls_with_shared_hits,weighted_coverage,left_retained,right_retained
+full,perch,205,0.15387306,0.31744201,0.42229705
+full,small,225,0.23020628,0.31430232,0.30846700
+full,init,187,0.05754109,0.30277339,0.21358099
+shape,perch,190,0.09506350,0.31679653,0.48113778
+aves,perch,208,0.15834242,0.34300782,0.44739958
