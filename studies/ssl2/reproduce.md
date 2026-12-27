@@ -33,3 +33,7 @@ The source recordings are credited to Fisheries and Oceans Canada (DFO_CRP) thro
 ## Query-date sensitivity
 
 Run `python sensitivity.py` on the saved scores. This supplementary diagnostic reweights each date with a shared exponential draw across models and call types, renormalizing within each site and class. The middle 95% of 5,000 draws describe how changing the relative importance of the observed query days affects model differences. The panels, probes, backgrounds and trained weights stay fixed. These are not confidence intervals for new encounters. Classes with a single date at a site contribute no variation from that cell.
+
+## Matched initial successes
+
+As a secondary diagnostic, `python retention.py` takes only query and reference panel combinations on which both methods initially identified the correct label. The denominator is this subset's share of the original weighted mass. The numerator is the weighted fraction of this subset where a method is also correct with both added backgrounds. This conditions on easy examples and changes the denominator for each comparison. It describes a specific failure mode and cannot rank methods across rows.
