@@ -6,6 +6,8 @@ Can the sound of a killer whale call help predict what happens next? This open r
 
 **Current result.** We can follow recurring sound sources in northern Norway. We have not identified individual orcas or established that one whale replied to another.
 
+**[Controlled background changes across seven more call types](studies/swaps/)** Perch outperformed the shape encoder and spectrogram DTW. Compare original and reconstructed audio in the listening sheet.
+
 **[Factorized encoder and external transfer](studies/factors/)** Our shape encoder improved Lime Kiln call-type predictions. Perch won on Alaska population transfer. The planned test failed overall.
 
 **[How much does call shape add beyond duration?](studies/robust/)** We tested 605 annotated calls across three sites. Our encoder won on average and failed the all-sites test. The study includes all nine checkpoints, noise controls and a literature review.
