@@ -4,7 +4,7 @@ import sys,json,hashlib
 sys.path.insert(0,str(Path('../factors').resolve()))
 from model import Factor,features,stack,torch,root,np
 import pandas as pd
-from scipy.signal import stft,istft,resample_poly
+from scipy.signal import resample_poly
 import onnxruntime as ort
 
 work=root.parents[2]/'work'
@@ -64,15 +64,7 @@ q.to_csv('queries.csv',index_label='row')
 don=d.loc[list(donors)].copy()
 don['sha256']=[digest(x) for x in donors.values()]
 don.to_csv('donors.csv',index_label='row')
-def proxy(x):
-    f,t,z=stft(x,16000,nperseg=512,noverlap=384)
-    a=np.abs(z)
-    mask=(a>np.roll(a,1,axis=0))&(a>np.roll(a,-1,axis=0))&(f[:,None]>=300)&(f[:,None]<=6200)
-    peaks=np.argsort(-a*mask,axis=0)[:3]
-    keep=np.zeros_like(mask)
-    keep[peaks,np.arange(len(t))]=True
-    keep &= mask
-    return istft(z*keep,16000,nperseg=512,noverlap=384)[1][:len(x)]
+from tonal import proxy
 
 # Shape and DTW receive the same sample interval as Perch.
 def dtw_features(x):
