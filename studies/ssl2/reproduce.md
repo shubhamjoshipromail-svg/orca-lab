@@ -37,3 +37,9 @@ Run `python sensitivity.py` on the saved scores. This supplementary diagnostic r
 ## Matched initial successes
 
 As a secondary diagnostic, `python retention.py` takes only query and reference panel combinations on which both methods initially identified the correct label. The denominator is this subset's share of the original weighted mass. The numerator is the weighted fraction of this subset where a method is also correct with both added backgrounds. This conditions on easy examples and changes the denominator for each comparison. It describes a specific failure mode and cannot rank methods across rows.
+
+## Alignment audit
+
+Run `python alignment.py` using the audio extraction dependencies. The script checks the first, middle and last item of each of the seven input conditions. It verifies hash alignment for the raw crops, exact equality of the SSL input spectra and cosine agreement above 0.9999 for AVES2, Perch and the supervised shape branch. It checks ordering and preprocessing, not human annotation accuracy.
+
+For both SSL runs the encoder accepts 600 ms at 16 kHz. The 48 by 48 representation uses 512-sample Hann analysis windows stepped by 192 samples and 48 groups of four frequency bins from 250 Hz to below 6250 Hz. Each example uses an 80 dB range below its own maximum with three quantization steps per dB. The CNN removes the temporal mean within frequency bands. After three convolutional stages it pools across time and retains three frequency regions, yielding 288 features. A separate projection head provides 96 contrastive features and is discarded at evaluation. Batches contain 256 examples and two views each, with shifts up to four frames, smooth spectral coloration, time masks and power-domain mixtures at random ratios of 3–25 dB. Varying nuisance factors this way also changes useful call information. A scalar loss is an optimization diagnostic, not evidence that the model recovered call structure.
