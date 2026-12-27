@@ -21,3 +21,4 @@ jobs:
       - run: cd studies/factors && python verify.py
       - run: cd studies/swaps && python verify.py
       - run: cd studies/ssl2 && python checks.py
+      - run: cd studies/counter && python check.py
