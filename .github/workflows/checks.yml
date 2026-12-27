@@ -18,3 +18,4 @@ jobs:
       - run: python tools/replay.py
       - run: cd studies/context && python check.py
       - run: cd studies/robust && python replay.py && git diff --exit-code -- scores.csv
+      - run: cd studies/factors && python verify.py
