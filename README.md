@@ -1,5 +1,7 @@
 # Orca Lab
 
+**Working paper** · [Waveform reuse changes model rankings in acoustic retrieval](studies/overlap/manuscript.pdf) · [Study, data and code](studies/overlap/)
+
 [Counterfactual training and Alaska evaluation](studies/counter/) compares matching identical excerpts with matching distinct parts of a sound through changing backgrounds.
 
 [Self-supervised orca benchmark](studies/ssl2/) compares 948 training files with a smaller control, Perch, AVES2 and dynamic time warping.

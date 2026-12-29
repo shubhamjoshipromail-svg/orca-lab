@@ -32,3 +32,5 @@ Source recording credit belongs to UAF and NGOS, DFO, VFPA and collaborators, an
 Supply WORK as the first argument to natural.py or phase.py to rebuild their input arrays. The no-addition control needs Perch and scipy. The phase control needs scipy. Figure generation needs matplotlib. Both analyses followed inspection of the planned outcomes. The spectrum statistic averages the quantized relative log power along the time axis. It is not a waveform Fourier magnitude. The surrogate control retains the latter before mixing.
 
 For the typeset draft install reportlab and run python3 render.py after generating the figure. The Markdown source contains explicit page breaks.
+
+Run python3 contrasts.py to recreate the exploratory endpoint intervals in endpoints.csv.
