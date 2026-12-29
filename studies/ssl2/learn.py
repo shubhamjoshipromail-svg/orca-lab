@@ -36,8 +36,8 @@ def views(x,bank):
     mask=(axis-48*rand(1,1)).abs()<4*rand(1,1)
     return torch.where(mask,u.mean(2,keepdim=True),u)
 
-def train(size,bank,steps,device):
-    torch.manual_seed(122)
+def train(size,bank,steps,device,seed=122):
+    torch.manual_seed(seed)
     model=Encoder().to(device)
     if size=='small':torch.save(model.cpu().state_dict(),'init.pt')
     model.to(device)
